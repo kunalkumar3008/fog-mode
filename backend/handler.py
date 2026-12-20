@@ -592,7 +592,11 @@ def lambda_handler(event, context):
         item.update({key: body[key] for key in keys if key in body})
         for field in ("origin", "transfer", "dest"):
             if field in item and isinstance(item[field], str):
-                item[field] = item[field].strip()
+                raw_station = item[field].strip()
+                resolved_code, _ = resolve_station(raw_station)
+                if not resolved_code:
+                    return resp(400, {"error": f"Unknown station {raw_station!r}. Please select a valid Indian Railways station name or code."})
+                item[field] = resolved_code
         for key in ("arr1", "dep2", "arr_pf", "dep_pf"):
             item[key] = int(item[key])
         TRIPS.put_item(Item=dec(item))
