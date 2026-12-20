@@ -222,13 +222,3 @@ make backtest
 JavaScript syntax, and parses all bundled JSON fixtures. It does not need AWS
 credentials. `sam validate --lint` and a deployment smoke test should also be
 run in an AWS/SAM-enabled environment before submission.
-
-## Next engineering recommendations
-
-See [`RECOMMENDATIONS.md`](RECOMMENDATIONS.md) for the prioritized next steps, acceptance criteria, and remaining limitations. The highest priorities are aligning the calibration and runtime prediction horizons, making outbox acknowledgements conditional on an immutable alert ID, regenerating calibration artifacts after model changes, and validating route-compatible connections.
-
-## Outbox & horizon semantics (v6)
-
-- **At-least-once SNS alerts with `pending_alert_id`:** state transitions commit `pending_alert=True`, `pending_alert_id`, `pending_alert_state`, and `pending_alert_created_at_ms` atomically in DynamoDB. Acknowledgements clear the outbox only with `ConditionExpression=Attr("pending_alert_id").eq(alert_id)` so a delayed older publisher cannot clear a newer pending alert. Notifications include `[alert_id=...]` for deduplication.
-- **Horizon semantics:** fitted drift/diffusion priors in `backend/calibrate.py` come from scheduled stop-to-stop segment durations (`dt`), while runtime applies them over wall-clock observation age (`stale`). `components.horizon_extrapolated` flags `stale > 60 min`.
-- **Automated metric sync:** `make check` now runs `scripts/check_metrics.py` to verify `README.md` matches `backend/data/calibrated_priors_sep2024.json`.
