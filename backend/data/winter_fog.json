@@ -1,0 +1,22 @@
+{
+  "_note": "Reconstructed illustrative replay scenario matching uploaded sample_replay.json because original backend/data/winter_fog.json was not attached.",
+  "trip": {
+    "arr1": 310,
+    "dep2": 340,
+    "arr_pf": 3,
+    "dep_pf": 4,
+    "mobility": "normal",
+    "origin": "New Delhi",
+    "transfer": "Kanpur Central",
+    "dest": "Lucknow"
+  },
+  "t0": 270,
+  "t1": 320,
+  "events": [
+    {"t": 270, "delay": 5, "vis": 1.2, "pf": 3},
+    {"t": 275, "delay": 8, "vis": 0.8, "pf": 3},
+    {"t": 280, "delay": 10, "vis": 0.4, "pf": 3},
+    {"t": 305, "delay": 45, "vis": 0.2, "pf": 8},
+    {"t": 310, "delay": 47, "vis": 0.2, "pf": 8}
+  ]
+}

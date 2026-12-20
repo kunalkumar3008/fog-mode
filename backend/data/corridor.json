@@ -1,0 +1,59 @@
+{
+  "_note": "Reconstructed illustrative fixture matching uploaded sample_replay.json, handler.py, and README.md because original backend/data/corridor.json was not attached.",
+  "supported_route": {
+    "origin": [
+      "New Delhi",
+      "NDLS"
+    ],
+    "transfer": [
+      "Kanpur Central",
+      "CNB"
+    ],
+    "dest": [
+      "Lucknow",
+      "LKO"
+    ]
+  },
+  "walk": {
+    "3-4": 7,
+    "4-4": 4,
+    "8-4": 15,
+    "3-2": 6,
+    "3-5": 9,
+    "3-1": 8,
+    "8-2": 14,
+    "8-5": 11,
+    "8-1": 16
+  },
+  "backups": [
+    {
+      "train": "Sample Express A",
+      "dep": 390,
+      "arr": 520,
+      "dep_pf": 2
+    },
+    {
+      "train": "Sample Passenger B",
+      "dep": 485,
+      "arr": 660,
+      "dep_pf": 5
+    },
+    {
+      "train": "Sample Express C",
+      "dep": 575,
+      "arr": 705,
+      "dep_pf": 1
+    }
+  ],
+  "provenance": {
+    "status": "illustrative_unmeasured",
+    "note": "Platform walk times and backup timetables are illustrative prototype assumptions. Replace entries with measured station survey data before production use."
+  },
+  "transfer_time_priors": {
+    "default": {
+      "median_min": 8.0,
+      "sigma_log": 0.3,
+      "provenance": "illustrative_unmeasured"
+    }
+  }
+}

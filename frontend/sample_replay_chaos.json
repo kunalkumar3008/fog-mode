@@ -1,0 +1,2560 @@
+{
+  "mode": "simulated_replay",
+  "thresholds": {
+    "amber": 0.55,
+    "red": 0.6,
+    "hyst": 0.1
+  },
+  "rows": [
+    {
+      "t": 270,
+      "p_miss": 0.0,
+      "p_miss_ci95": [
+        0.0,
+        0.004
+      ],
+      "mc_se": 0.0,
+      "sensitivity_p_miss": [
+        0.0,
+        0.0
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.0,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.0,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.0,
+        "stall_mean_min": 57.5,
+        "corr_shock_sd_min": 3.6,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.4,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 0,
+      "health": 1.0,
+      "vis": 1.2,
+      "pf": 3,
+      "delay": 5,
+      "slack_p50": 23.7,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 271,
+      "p_miss": 0.004,
+      "p_miss_ci95": [
+        0.002,
+        0.01
+      ],
+      "mc_se": 0.002,
+      "sensitivity_p_miss": [
+        0.0,
+        0.005
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.58,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.42,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.007,
+        "stall_mean_min": 57.5,
+        "corr_shock_sd_min": 3.6,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.4,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 1,
+      "health": 1.0,
+      "vis": 1.2,
+      "pf": 3,
+      "delay": 5,
+      "slack_p50": 23.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 272,
+      "p_miss": 0.008,
+      "p_miss_ci95": [
+        0.004,
+        0.016
+      ],
+      "mc_se": 0.00282,
+      "sensitivity_p_miss": [
+        0.004,
+        0.01
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 1.16,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.79,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.013,
+        "stall_mean_min": 57.5,
+        "corr_shock_sd_min": 3.6,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.4,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 2,
+      "health": 1.0,
+      "vis": 1.2,
+      "pf": 3,
+      "delay": 5,
+      "slack_p50": 22.7,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 273,
+      "p_miss": 0.01,
+      "p_miss_ci95": [
+        0.005,
+        0.018
+      ],
+      "mc_se": 0.00315,
+      "sensitivity_p_miss": [
+        0.005,
+        0.024
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 1.75,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.13,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.019,
+        "stall_mean_min": 57.5,
+        "corr_shock_sd_min": 3.6,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.4,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 3,
+      "health": 1.0,
+      "vis": 1.2,
+      "pf": 3,
+      "delay": 5,
+      "slack_p50": 22.6,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 274,
+      "p_miss": 0.019,
+      "p_miss_ci95": [
+        0.012,
+        0.029
+      ],
+      "mc_se": 0.00432,
+      "sensitivity_p_miss": [
+        0.008,
+        0.026
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.33,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.45,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.025,
+        "stall_mean_min": 57.5,
+        "corr_shock_sd_min": 3.6,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.4,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 4,
+      "health": 1.0,
+      "vis": 1.2,
+      "pf": 3,
+      "delay": 5,
+      "slack_p50": 22.0,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 275,
+      "p_miss": 0.001,
+      "p_miss_ci95": [
+        0.0,
+        0.006
+      ],
+      "mc_se": 0.001,
+      "sensitivity_p_miss": [
+        0.001,
+        0.001
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.0,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.0,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.0,
+        "stall_mean_min": 65.7,
+        "corr_shock_sd_min": 4.4,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.6,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 0,
+      "health": 1.0,
+      "vis": 0.8,
+      "pf": 3,
+      "delay": 8,
+      "slack_p50": 20.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 276,
+      "p_miss": 0.005,
+      "p_miss_ci95": [
+        0.002,
+        0.012
+      ],
+      "mc_se": 0.00223,
+      "sensitivity_p_miss": [
+        0.001,
+        0.008
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.67,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.54,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.008,
+        "stall_mean_min": 65.7,
+        "corr_shock_sd_min": 4.4,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.6,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 1,
+      "health": 1.0,
+      "vis": 0.8,
+      "pf": 3,
+      "delay": 8,
+      "slack_p50": 21.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 277,
+      "p_miss": 0.015,
+      "p_miss_ci95": [
+        0.009,
+        0.025
+      ],
+      "mc_se": 0.00384,
+      "sensitivity_p_miss": [
+        0.006,
+        0.013
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 1.33,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.0,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.015,
+        "stall_mean_min": 65.7,
+        "corr_shock_sd_min": 4.4,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.6,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 2,
+      "health": 1.0,
+      "vis": 0.8,
+      "pf": 3,
+      "delay": 8,
+      "slack_p50": 19.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 278,
+      "p_miss": 0.016,
+      "p_miss_ci95": [
+        0.01,
+        0.026
+      ],
+      "mc_se": 0.00397,
+      "sensitivity_p_miss": [
+        0.013,
+        0.022
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.0,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.42,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.022,
+        "stall_mean_min": 65.7,
+        "corr_shock_sd_min": 4.4,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.6,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 3,
+      "health": 1.0,
+      "vis": 0.8,
+      "pf": 3,
+      "delay": 8,
+      "slack_p50": 19.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 279,
+      "p_miss": 0.019,
+      "p_miss_ci95": [
+        0.012,
+        0.029
+      ],
+      "mc_se": 0.00432,
+      "sensitivity_p_miss": [
+        0.018,
+        0.036
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.66,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.8,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.028,
+        "stall_mean_min": 65.7,
+        "corr_shock_sd_min": 4.4,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.6,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 4,
+      "health": 1.0,
+      "vis": 0.8,
+      "pf": 3,
+      "delay": 8,
+      "slack_p50": 19.1,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 280,
+      "p_miss": 0.002,
+      "p_miss_ci95": [
+        0.001,
+        0.007
+      ],
+      "mc_se": 0.00141,
+      "sensitivity_p_miss": [
+        0.002,
+        0.002
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.0,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.0,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.0,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 0,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 18.0,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 281,
+      "p_miss": 0.016,
+      "p_miss_ci95": [
+        0.01,
+        0.026
+      ],
+      "mc_se": 0.00397,
+      "sensitivity_p_miss": [
+        0.011,
+        0.023
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 0.75,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 3.67,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.009,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 1,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 18.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 282,
+      "p_miss": 0.031,
+      "p_miss_ci95": [
+        0.022,
+        0.044
+      ],
+      "mc_se": 0.00548,
+      "sensitivity_p_miss": [
+        0.019,
+        0.043
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 1.5,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.23,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.017,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 2,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 17.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 283,
+      "p_miss": 0.048,
+      "p_miss_ci95": [
+        0.036,
+        0.063
+      ],
+      "mc_se": 0.00676,
+      "sensitivity_p_miss": [
+        0.029,
+        0.058
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.25,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 4.73,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.025,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 3,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 16.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 284,
+      "p_miss": 0.053,
+      "p_miss_ci95": [
+        0.041,
+        0.069
+      ],
+      "mc_se": 0.00708,
+      "sensitivity_p_miss": [
+        0.038,
+        0.077
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.99,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 5.18,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.032,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 4,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 16.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 285,
+      "p_miss": 0.07,
+      "p_miss_ci95": [
+        0.056,
+        0.088
+      ],
+      "mc_se": 0.00807,
+      "sensitivity_p_miss": [
+        0.044,
+        0.122
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.74,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 5.59,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.039,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 5,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 286,
+      "p_miss": 0.097,
+      "p_miss_ci95": [
+        0.08,
+        0.117
+      ],
+      "mc_se": 0.00936,
+      "sensitivity_p_miss": [
+        0.053,
+        0.156
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.49,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 5.98,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.046,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 6,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 287,
+      "p_miss": 0.122,
+      "p_miss_ci95": [
+        0.103,
+        0.144
+      ],
+      "mc_se": 0.01035,
+      "sensitivity_p_miss": [
+        0.064,
+        0.19
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.24,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 6.34,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.052,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 7,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 288,
+      "p_miss": 0.142,
+      "p_miss_ci95": [
+        0.122,
+        0.165
+      ],
+      "mc_se": 0.01104,
+      "sensitivity_p_miss": [
+        0.075,
+        0.237
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.99,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 6.68,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.058,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 8,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.1,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 289,
+      "p_miss": 0.169,
+      "p_miss_ci95": [
+        0.147,
+        0.193
+      ],
+      "mc_se": 0.01185,
+      "sensitivity_p_miss": [
+        0.089,
+        0.276
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 6.74,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 7.0,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.064,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 9,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 290,
+      "p_miss": 0.191,
+      "p_miss_ci95": [
+        0.168,
+        0.217
+      ],
+      "mc_se": 0.01243,
+      "sensitivity_p_miss": [
+        0.098,
+        0.31
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 7.49,
+        "drift_rate": 0.4159,
+        "delay_sd_min": 7.32,
+        "stale_sd_rate": 1.1721,
+        "stall_prob": 0.07,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "0-10m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 10,
+      "health": 1.0,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 12.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 291,
+      "p_miss": 0.075,
+      "p_miss_ci95": [
+        0.06,
+        0.093
+      ],
+      "mc_se": 0.00833,
+      "sensitivity_p_miss": [
+        0.051,
+        0.125
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.53,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 5.47,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.075,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 11,
+      "health": 0.985,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 16.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 292,
+      "p_miss": 0.085,
+      "p_miss_ci95": [
+        0.069,
+        0.104
+      ],
+      "mc_se": 0.00882,
+      "sensitivity_p_miss": [
+        0.057,
+        0.139
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.76,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 5.64,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.08,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 12,
+      "health": 0.97,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 293,
+      "p_miss": 0.105,
+      "p_miss_ci95": [
+        0.087,
+        0.126
+      ],
+      "mc_se": 0.00969,
+      "sensitivity_p_miss": [
+        0.059,
+        0.154
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.99,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 5.8,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.084,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 13,
+      "health": 0.955,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 294,
+      "p_miss": 0.112,
+      "p_miss_ci95": [
+        0.094,
+        0.133
+      ],
+      "mc_se": 0.00997,
+      "sensitivity_p_miss": [
+        0.059,
+        0.175
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.22,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 5.97,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.089,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 14,
+      "health": 0.94,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 295,
+      "p_miss": 0.121,
+      "p_miss_ci95": [
+        0.102,
+        0.143
+      ],
+      "mc_se": 0.01031,
+      "sensitivity_p_miss": [
+        0.061,
+        0.181
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.45,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.12,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.093,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 15,
+      "health": 0.925,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 296,
+      "p_miss": 0.13,
+      "p_miss_ci95": [
+        0.111,
+        0.152
+      ],
+      "mc_se": 0.01063,
+      "sensitivity_p_miss": [
+        0.062,
+        0.188
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.68,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.28,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.097,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 16,
+      "health": 0.91,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.2,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 297,
+      "p_miss": 0.142,
+      "p_miss_ci95": [
+        0.122,
+        0.165
+      ],
+      "mc_se": 0.01104,
+      "sensitivity_p_miss": [
+        0.069,
+        0.198
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.91,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.43,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.101,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 17,
+      "health": 0.895,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 298,
+      "p_miss": 0.146,
+      "p_miss_ci95": [
+        0.125,
+        0.169
+      ],
+      "mc_se": 0.01117,
+      "sensitivity_p_miss": [
+        0.073,
+        0.213
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.14,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.57,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.105,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 18,
+      "health": 0.88,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 299,
+      "p_miss": 0.159,
+      "p_miss_ci95": [
+        0.138,
+        0.183
+      ],
+      "mc_se": 0.01156,
+      "sensitivity_p_miss": [
+        0.076,
+        0.225
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.37,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.71,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.108,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 19,
+      "health": 0.865,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.7,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 300,
+      "p_miss": 0.164,
+      "p_miss_ci95": [
+        0.142,
+        0.188
+      ],
+      "mc_se": 0.01171,
+      "sensitivity_p_miss": [
+        0.08,
+        0.238
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.6,
+        "drift_rate": 0.1278,
+        "delay_sd_min": 6.85,
+        "stale_sd_rate": 0.7656,
+        "stall_prob": 0.112,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "10-20m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 20,
+      "health": 0.85,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 301,
+      "p_miss": 0.157,
+      "p_miss_ci95": [
+        0.136,
+        0.181
+      ],
+      "mc_se": 0.0115,
+      "sensitivity_p_miss": [
+        0.091,
+        0.213
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.84,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.03,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.115,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 21,
+      "health": 0.835,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.2,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 302,
+      "p_miss": 0.157,
+      "p_miss_ci95": [
+        0.136,
+        0.181
+      ],
+      "mc_se": 0.0115,
+      "sensitivity_p_miss": [
+        0.095,
+        0.22
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 2.97,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.19,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.118,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 22,
+      "health": 0.8200000000000001,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 15.1,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 303,
+      "p_miss": 0.166,
+      "p_miss_ci95": [
+        0.144,
+        0.19
+      ],
+      "mc_se": 0.01177,
+      "sensitivity_p_miss": [
+        0.096,
+        0.228
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.11,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.35,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.121,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 23,
+      "health": 0.8049999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 304,
+      "p_miss": 0.175,
+      "p_miss_ci95": [
+        0.153,
+        0.2
+      ],
+      "mc_se": 0.01202,
+      "sensitivity_p_miss": [
+        0.101,
+        0.232
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.24,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.51,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.124,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 24,
+      "health": 0.79,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 305,
+      "p_miss": 0.184,
+      "p_miss_ci95": [
+        0.161,
+        0.209
+      ],
+      "mc_se": 0.01225,
+      "sensitivity_p_miss": [
+        0.106,
+        0.236
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.38,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.66,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.126,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 25,
+      "health": 0.775,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 306,
+      "p_miss": 0.188,
+      "p_miss_ci95": [
+        0.165,
+        0.213
+      ],
+      "mc_se": 0.01236,
+      "sensitivity_p_miss": [
+        0.109,
+        0.244
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.51,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.82,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.129,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 26,
+      "health": 0.76,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 307,
+      "p_miss": 0.195,
+      "p_miss_ci95": [
+        0.172,
+        0.221
+      ],
+      "mc_se": 0.01253,
+      "sensitivity_p_miss": [
+        0.109,
+        0.252
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.65,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 8.96,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.131,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 27,
+      "health": 0.745,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 308,
+      "p_miss": 0.197,
+      "p_miss_ci95": [
+        0.174,
+        0.223
+      ],
+      "mc_se": 0.01258,
+      "sensitivity_p_miss": [
+        0.115,
+        0.26
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.79,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.11,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.133,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 28,
+      "health": 0.73,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.5,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 309,
+      "p_miss": 0.2,
+      "p_miss_ci95": [
+        0.176,
+        0.226
+      ],
+      "mc_se": 0.01265,
+      "sensitivity_p_miss": [
+        0.117,
+        0.267
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 3.92,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.25,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.135,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 29,
+      "health": 0.7150000000000001,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 310,
+      "p_miss": 0.2,
+      "p_miss_ci95": [
+        0.176,
+        0.226
+      ],
+      "mc_se": 0.01265,
+      "sensitivity_p_miss": [
+        0.122,
+        0.274
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.06,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.4,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.137,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 30,
+      "health": 0.7,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.4,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 311,
+      "p_miss": 0.202,
+      "p_miss_ci95": [
+        0.178,
+        0.228
+      ],
+      "mc_se": 0.0127,
+      "sensitivity_p_miss": [
+        0.125,
+        0.28
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.19,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.54,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.139,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 31,
+      "health": 0.69,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 312,
+      "p_miss": 0.204,
+      "p_miss_ci95": [
+        0.18,
+        0.23
+      ],
+      "mc_se": 0.01274,
+      "sensitivity_p_miss": [
+        0.13,
+        0.288
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.33,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.67,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.141,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 32,
+      "health": 0.6799999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 313,
+      "p_miss": 0.211,
+      "p_miss_ci95": [
+        0.187,
+        0.237
+      ],
+      "mc_se": 0.0129,
+      "sensitivity_p_miss": [
+        0.137,
+        0.299
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.46,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.81,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.143,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 33,
+      "health": 0.6699999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 314,
+      "p_miss": 0.215,
+      "p_miss_ci95": [
+        0.191,
+        0.242
+      ],
+      "mc_se": 0.01299,
+      "sensitivity_p_miss": [
+        0.14,
+        0.297
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.6,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 9.94,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.144,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 34,
+      "health": 0.6599999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.2,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 315,
+      "p_miss": 0.216,
+      "p_miss_ci95": [
+        0.192,
+        0.243
+      ],
+      "mc_se": 0.01301,
+      "sensitivity_p_miss": [
+        0.144,
+        0.303
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.73,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.07,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.146,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 35,
+      "health": 0.6499999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.3,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 316,
+      "p_miss": 0.223,
+      "p_miss_ci95": [
+        0.198,
+        0.25
+      ],
+      "mc_se": 0.01316,
+      "sensitivity_p_miss": [
+        0.149,
+        0.308
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 4.87,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.2,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.148,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 36,
+      "health": 0.6399999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.2,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 317,
+      "p_miss": 0.225,
+      "p_miss_ci95": [
+        0.2,
+        0.252
+      ],
+      "mc_se": 0.01321,
+      "sensitivity_p_miss": [
+        0.15,
+        0.315
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.0,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.33,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.149,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 37,
+      "health": 0.6299999999999999,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.2,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 318,
+      "p_miss": 0.228,
+      "p_miss_ci95": [
+        0.203,
+        0.255
+      ],
+      "mc_se": 0.01327,
+      "sensitivity_p_miss": [
+        0.156,
+        0.323
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.14,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.46,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.15,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 38,
+      "health": 0.62,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 14.1,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 319,
+      "p_miss": 0.233,
+      "p_miss_ci95": [
+        0.208,
+        0.26
+      ],
+      "mc_se": 0.01337,
+      "sensitivity_p_miss": [
+        0.159,
+        0.325
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.27,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.59,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.152,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 39,
+      "health": 0.61,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.9,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    },
+    {
+      "t": 320,
+      "p_miss": 0.235,
+      "p_miss_ci95": [
+        0.21,
+        0.262
+      ],
+      "mc_se": 0.01341,
+      "sensitivity_p_miss": [
+        0.163,
+        0.326
+      ],
+      "components": {
+        "gap_min": 30,
+        "drift_min": 5.41,
+        "drift_rate": 0.0751,
+        "delay_sd_min": 10.71,
+        "stale_sd_rate": 0.9031,
+        "stall_prob": 0.153,
+        "stall_mean_min": 73.9,
+        "corr_shock_sd_min": 5.2,
+        "corr_beta1": 1.0,
+        "corr_beta2": 0.45,
+        "tx_median_eff_min": 7.0,
+        "fog_factor": 1.8,
+        "d2_sd_min": 0.0,
+        "horizon_bucket": "20-40m",
+        "horizon_priors_applied": true,
+        "horizon_extrapolated": false,
+        "horizon_note": "within typical short-horizon window (<= 60 min; calibrated on scheduled-duration proxy)",
+        "d2_prior_source": "empirical_quantiles",
+        "d2_prior_median_min": 6.0,
+        "d2_prior_p90_min": 64.0
+      },
+      "state": "SAFE",
+      "alert": false,
+      "naive": "OK",
+      "stale": 40,
+      "health": 0.6,
+      "vis": 0.4,
+      "pf": 3,
+      "delay": 10,
+      "slack_p50": 13.8,
+      "backups": [],
+      "thresholds": {
+        "amber": 0.55,
+        "red": 0.6,
+        "hyst": 0.1
+      }
+    }
+  ]
+}

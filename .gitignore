@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+.aws-sam/
+__pycache__/
+*.pyc
+package.json
+package-lock.json
+samconfig.toml
+data_raw/
+.DS_Store

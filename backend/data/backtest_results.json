@@ -1,0 +1,499 @@
+{
+ "type": "dual_regime_simulated_backtest",
+ "disclaimer": "All scenarios are synthetic; not independent real-world railway validation.",
+ "active_amber_threshold": 0.55,
+ "cost_ratio_assumption": {
+  "missed_without_warning_cost": 5.0,
+  "false_alarm_cost": 1.0
+ },
+ "regimes": {
+  "bimodal_jump": {
+   "regime": "bimodal_jump",
+   "scenarios": 200,
+   "actual_misses": 101,
+   "fog_warned_earlier_than_naive": 0,
+   "fog_warned_same_minute": 96,
+   "fog_warned_later": 2,
+   "fog_caught_when_naive_missed": 2,
+   "median_lead_min_when_earlier": null,
+   "rules": {
+    "fog": {
+     "recall": 0.99,
+     "recall_ci95": [
+      0.946,
+      0.998
+     ],
+     "precision": 0.775,
+     "precision_ci95": [
+      0.696,
+      0.839
+     ],
+     "false_alarms_per_100_trips": 14.5,
+     "false_alarms_per_100_trips_ci95": [
+      10.3,
+      20.0
+     ],
+     "expected_cost_per_trip": 0.17,
+     "true_positives": 100,
+     "false_positives": 29,
+     "false_negatives": 1
+    },
+    "naive": {
+     "recall": 0.97,
+     "recall_ci95": [
+      0.916,
+      0.99
+     ],
+     "precision": 0.784,
+     "precision_ci95": [
+      0.704,
+      0.847
+     ],
+     "false_alarms_per_100_trips": 13.5,
+     "false_alarms_per_100_trips_ci95": [
+      9.4,
+      18.9
+     ],
+     "expected_cost_per_trip": 0.21,
+     "true_positives": 98,
+     "false_positives": 27,
+     "false_negatives": 3
+    },
+    "buffer_10": {
+     "recall": 1.0,
+     "recall_ci95": [
+      0.963,
+      1.0
+     ],
+     "precision": 0.616,
+     "precision_ci95": [
+      0.54,
+      0.687
+     ],
+     "false_alarms_per_100_trips": 31.5,
+     "false_alarms_per_100_trips_ci95": [
+      25.5,
+      38.2
+     ],
+     "expected_cost_per_trip": 0.315,
+     "true_positives": 101,
+     "false_positives": 63,
+     "false_negatives": 0
+    },
+    "buffer_15": {
+     "recall": 1.0,
+     "recall_ci95": [
+      0.963,
+      1.0
+     ],
+     "precision": 0.567,
+     "precision_ci95": [
+      0.494,
+      0.638
+     ],
+     "false_alarms_per_100_trips": 38.5,
+     "false_alarms_per_100_trips_ci95": [
+      32.0,
+      45.4
+     ],
+     "expected_cost_per_trip": 0.385,
+     "true_positives": 101,
+     "false_positives": 77,
+     "false_negatives": 0
+    }
+   },
+   "post_reveal_forecast_evaluation": {
+    "horizon": "post_reveal (rv + 5): final delay observed",
+    "base_rate": 0.505,
+    "brier_score": 0.1034,
+    "log_loss": 0.366,
+    "ece": 0.1125,
+    "naive_binary_brier_score": 0.15,
+    "base_rate_brier_score": 0.25,
+    "brier_skill_vs_base_rate": 0.586,
+    "reliability_bins": [
+     {
+      "range": "0.0-0.2",
+      "count": 60,
+      "mean_predicted": 0.046,
+      "observed_miss_rate": 0
+     },
+     {
+      "range": "0.2-0.4",
+      "count": 13,
+      "mean_predicted": 0.286,
+      "observed_miss_rate": 0.154
+     },
+     {
+      "range": "0.4-0.6",
+      "count": 11,
+      "mean_predicted": 0.509,
+      "observed_miss_rate": 0.273
+     },
+     {
+      "range": "0.6-0.8",
+      "count": 8,
+      "mean_predicted": 0.705,
+      "observed_miss_rate": 0.25
+     },
+     {
+      "range": "0.8-1.0",
+      "count": 108,
+      "mean_predicted": 0.98,
+      "observed_miss_rate": 0.87
+     }
+    ]
+   },
+   "pre_reveal_forecast_evaluation": {
+    "horizon": "pre_reveal (rv - 1): end of blackout",
+    "base_rate": 0.505,
+    "brier_score": 0.3687,
+    "log_loss": 1.0626,
+    "ece": 0.3599,
+    "naive_binary_brier_score": 0.505,
+    "base_rate_brier_score": 0.25,
+    "brier_skill_vs_base_rate": -0.475,
+    "reliability_bins": [
+     {
+      "range": "0.0-0.2",
+      "count": 149,
+      "mean_predicted": 0.099,
+      "observed_miss_rate": 0.47
+     },
+     {
+      "range": "0.2-0.4",
+      "count": 48,
+      "mean_predicted": 0.281,
+      "observed_miss_rate": 0.625
+     },
+     {
+      "range": "0.4-0.6",
+      "count": 3,
+      "mean_predicted": 0.414,
+      "observed_miss_rate": 0.333
+     }
+    ]
+   }
+  },
+  "heavy_tail_ood": {
+   "regime": "heavy_tail_ood",
+   "scenarios": 200,
+   "actual_misses": 39,
+   "fog_warned_earlier_than_naive": 0,
+   "fog_warned_same_minute": 36,
+   "fog_warned_later": 0,
+   "fog_caught_when_naive_missed": 0,
+   "median_lead_min_when_earlier": null,
+   "rules": {
+    "fog": {
+     "recall": 0.923,
+     "recall_ci95": [
+      0.797,
+      0.973
+     ],
+     "precision": 0.507,
+     "precision_ci95": [
+      0.393,
+      0.62
+     ],
+     "false_alarms_per_100_trips": 17.5,
+     "false_alarms_per_100_trips_ci95": [
+      12.9,
+      23.4
+     ],
+     "expected_cost_per_trip": 0.25,
+     "true_positives": 36,
+     "false_positives": 35,
+     "false_negatives": 3
+    },
+    "naive": {
+     "recall": 0.923,
+     "recall_ci95": [
+      0.797,
+      0.973
+     ],
+     "precision": 0.554,
+     "precision_ci95": [
+      0.433,
+      0.668
+     ],
+     "false_alarms_per_100_trips": 14.5,
+     "false_alarms_per_100_trips_ci95": [
+      10.3,
+      20.0
+     ],
+     "expected_cost_per_trip": 0.22,
+     "true_positives": 36,
+     "false_positives": 29,
+     "false_negatives": 3
+    },
+    "buffer_10": {
+     "recall": 1.0,
+     "recall_ci95": [
+      0.91,
+      1.0
+     ],
+     "precision": 0.298,
+     "precision_ci95": [
+      0.226,
+      0.381
+     ],
+     "false_alarms_per_100_trips": 46.0,
+     "false_alarms_per_100_trips_ci95": [
+      39.2,
+      52.9
+     ],
+     "expected_cost_per_trip": 0.46,
+     "true_positives": 39,
+     "false_positives": 92,
+     "false_negatives": 0
+    },
+    "buffer_15": {
+     "recall": 1.0,
+     "recall_ci95": [
+      0.91,
+      1.0
+     ],
+     "precision": 0.239,
+     "precision_ci95": [
+      0.18,
+      0.31
+     ],
+     "false_alarms_per_100_trips": 62.0,
+     "false_alarms_per_100_trips_ci95": [
+      55.1,
+      68.4
+     ],
+     "expected_cost_per_trip": 0.62,
+     "true_positives": 39,
+     "false_positives": 124,
+     "false_negatives": 0
+    }
+   },
+   "post_reveal_forecast_evaluation": {
+    "horizon": "post_reveal (rv + 5): final delay observed",
+    "base_rate": 0.195,
+    "brier_score": 0.1117,
+    "log_loss": 0.3656,
+    "ece": 0.1474,
+    "naive_binary_brier_score": 0.16,
+    "base_rate_brier_score": 0.157,
+    "brier_skill_vs_base_rate": 0.289,
+    "reliability_bins": [
+     {
+      "range": "0.0-0.2",
+      "count": 106,
+      "mean_predicted": 0.039,
+      "observed_miss_rate": 0
+     },
+     {
+      "range": "0.2-0.4",
+      "count": 24,
+      "mean_predicted": 0.278,
+      "observed_miss_rate": 0.083
+     },
+     {
+      "range": "0.4-0.6",
+      "count": 10,
+      "mean_predicted": 0.48,
+      "observed_miss_rate": 0.1
+     },
+     {
+      "range": "0.6-0.8",
+      "count": 16,
+      "mean_predicted": 0.675,
+      "observed_miss_rate": 0.312
+     },
+     {
+      "range": "0.8-1.0",
+      "count": 44,
+      "mean_predicted": 0.957,
+      "observed_miss_rate": 0.705
+     }
+    ]
+   },
+   "pre_reveal_forecast_evaluation": {
+    "horizon": "pre_reveal (rv - 1): end of blackout",
+    "base_rate": 0.195,
+    "brier_score": 0.1565,
+    "log_loss": 0.4976,
+    "ece": 0.0988,
+    "naive_binary_brier_score": 0.195,
+    "base_rate_brier_score": 0.157,
+    "brier_skill_vs_base_rate": 0.003,
+    "reliability_bins": [
+     {
+      "range": "0.0-0.2",
+      "count": 185,
+      "mean_predicted": 0.082,
+      "observed_miss_rate": 0.178
+     },
+     {
+      "range": "0.2-0.4",
+      "count": 15,
+      "mean_predicted": 0.276,
+      "observed_miss_rate": 0.4
+     }
+    ]
+   }
+  }
+ },
+ "scenarios": 200,
+ "actual_misses": 101,
+ "fog": {
+  "recall": 0.99,
+  "recall_ci95": [
+   0.946,
+   0.998
+  ],
+  "precision": 0.775,
+  "precision_ci95": [
+   0.696,
+   0.839
+  ],
+  "false_alarms_per_100_trips": 14.5,
+  "false_alarms_per_100_trips_ci95": [
+   10.3,
+   20.0
+  ],
+  "expected_cost_per_trip": 0.17,
+  "true_positives": 100,
+  "false_positives": 29,
+  "false_negatives": 1
+ },
+ "naive": {
+  "recall": 0.97,
+  "recall_ci95": [
+   0.916,
+   0.99
+  ],
+  "precision": 0.784,
+  "precision_ci95": [
+   0.704,
+   0.847
+  ],
+  "false_alarms_per_100_trips": 13.5,
+  "false_alarms_per_100_trips_ci95": [
+   9.4,
+   18.9
+  ],
+  "expected_cost_per_trip": 0.21,
+  "true_positives": 98,
+  "false_positives": 27,
+  "false_negatives": 3
+ },
+ "buffer_10": {
+  "recall": 1.0,
+  "recall_ci95": [
+   0.963,
+   1.0
+  ],
+  "precision": 0.616,
+  "precision_ci95": [
+   0.54,
+   0.687
+  ],
+  "false_alarms_per_100_trips": 31.5,
+  "false_alarms_per_100_trips_ci95": [
+   25.5,
+   38.2
+  ],
+  "expected_cost_per_trip": 0.315,
+  "true_positives": 101,
+  "false_positives": 63,
+  "false_negatives": 0
+ },
+ "buffer_15": {
+  "recall": 1.0,
+  "recall_ci95": [
+   0.963,
+   1.0
+  ],
+  "precision": 0.567,
+  "precision_ci95": [
+   0.494,
+   0.638
+  ],
+  "false_alarms_per_100_trips": 38.5,
+  "false_alarms_per_100_trips_ci95": [
+   32.0,
+   45.4
+  ],
+  "expected_cost_per_trip": 0.385,
+  "true_positives": 101,
+  "false_positives": 77,
+  "false_negatives": 0
+ },
+ "forecast_evaluation": {
+  "horizon": "post_reveal (rv + 5): final delay observed",
+  "base_rate": 0.505,
+  "brier_score": 0.1034,
+  "log_loss": 0.366,
+  "ece": 0.1125,
+  "naive_binary_brier_score": 0.15,
+  "base_rate_brier_score": 0.25,
+  "brier_skill_vs_base_rate": 0.586,
+  "reliability_bins": [
+   {
+    "range": "0.0-0.2",
+    "count": 60,
+    "mean_predicted": 0.046,
+    "observed_miss_rate": 0
+   },
+   {
+    "range": "0.2-0.4",
+    "count": 13,
+    "mean_predicted": 0.286,
+    "observed_miss_rate": 0.154
+   },
+   {
+    "range": "0.4-0.6",
+    "count": 11,
+    "mean_predicted": 0.509,
+    "observed_miss_rate": 0.273
+   },
+   {
+    "range": "0.6-0.8",
+    "count": 8,
+    "mean_predicted": 0.705,
+    "observed_miss_rate": 0.25
+   },
+   {
+    "range": "0.8-1.0",
+    "count": 108,
+    "mean_predicted": 0.98,
+    "observed_miss_rate": 0.87
+   }
+  ]
+ },
+ "pre_reveal_forecast_evaluation": {
+  "horizon": "pre_reveal (rv - 1): end of blackout",
+  "base_rate": 0.505,
+  "brier_score": 0.3687,
+  "log_loss": 1.0626,
+  "ece": 0.3599,
+  "naive_binary_brier_score": 0.505,
+  "base_rate_brier_score": 0.25,
+  "brier_skill_vs_base_rate": -0.475,
+  "reliability_bins": [
+   {
+    "range": "0.0-0.2",
+    "count": 149,
+    "mean_predicted": 0.099,
+    "observed_miss_rate": 0.47
+   },
+   {
+    "range": "0.2-0.4",
+    "count": 48,
+    "mean_predicted": 0.281,
+    "observed_miss_rate": 0.625
+   },
+   {
+    "range": "0.4-0.6",
+    "count": 3,
+    "mean_predicted": 0.414,
+    "observed_miss_rate": 0.333
+   }
+  ]
+ }
+}

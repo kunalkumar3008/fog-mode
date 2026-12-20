@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode connection-risk prototype for patchy train observations.
+Parameters:
+  AlertEmail:
+    Type: String
+    Default: 'alerts-disabled@example.invalid'
+    Description: Email for opt-in SNS alerts; override only when EnableAlerts=true.
+  AllowedOrigin:
+    Type: String
+    Default: 'http://localhost:8000'
+    Description: Frontend origin allowed by API Gateway. Set this to the exact deployed frontend URL.
+  EnableAlerts:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Enable shared SNS email alerts only for a controlled demo deployment.
+Conditions:
+  AlertsEnabled: !Equals [!Ref EnableAlerts, 'true']
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 512
+    Tracing: Active
+Resources:
+  Trips:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-trips'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: trip_id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: trip_id, KeyType: HASH}
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+  Pings:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-pings'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: trip_id, AttributeType: S}
+        - {AttributeName: observed_at, AttributeType: S}
+      KeySchema:
+        - {AttributeName: trip_id, KeyType: HASH}
+        - {AttributeName: observed_at, KeyType: RANGE}
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub '${AWS::StackName}-alerts'
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: AlertsEnabled
+    Properties:
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+      TopicArn: !Ref Topic
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # CORS configuration is applied by SAM to an inline OpenAPI definition.
+      DefinitionBody:
+        openapi: '3.0.1'
+        info:
+          title: Fog Mode API
+          version: '1.0'
+        paths: {}
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+  Fn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handler.lambda_handler
+      Environment:
+        Variables:
+          TRIPS: !Ref Trips
+          PINGS: !Ref Pings
+          TOPIC: !Ref Topic
+          ENABLE_ALERTS: !Ref EnableAlerts
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Trips}
+        - DynamoDBCrudPolicy: {TableName: !Ref Pings}
+        - SNSPublishMessagePolicy: {TopicName: !GetAtt Topic.TopicName}
+      Events:
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: '/{proxy+}'
+            Method: ANY
+        Tick:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: rate(5 minutes)
+            Description: Re-evaluate active Fog Mode trips periodically.
+            Input: '{"source":"aws.scheduler","job":"scheduled_sweep"}'
+            FlexibleTimeWindow:
+              Mode: 'OFF'
+            RetryPolicy:
+              MaximumEventAgeInSeconds: 3600
+              MaximumRetryAttempts: 3
+            DeadLetterConfig:
+              Type: SQS
+  FnErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Alert when the Fog Mode Lambda reports any execution error.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref Fn
+Outputs:
+  ApiUrl:
+    Description: Base URL for the Fog Mode API.
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com'

@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141812">
+  <meta name="description" content="Know if you will make your connecting train when winter fog stops live updates.">
+  <title>Fog Mode | Connection Risk</title>
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/monocraft@5.2.2/400.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/monocraft@5.2.2/600.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/monocraft@5.2.2/700.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --panel-bg: #343434;
+      --panel-dark: #232323;
+      --slot-bg: #161616;
+      --bevel-hi: #787878;
+      --bevel-lo: #101010;
+      --text: #f3f4ef;
+      --muted: #b8c2b3;
+      --emerald: #57d14b;
+      --emerald-dk: #24681d;
+      --gold: #f5b935;
+      --gold-dk: #8f6000;
+      --redstone: #ea483f;
+      --redstone-dk: #7e1914;
+      --diamond: #5fe6d6;
+      --font-ui: "Monocraft", ui-monospace, "Cascadia Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      color: var(--text);
+      font: 400 13.5px/1.55 var(--font-ui);
+      letter-spacing: 0.015em;
+      background-color: #161d24;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180' shape-rendering='crispEdges'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230b101b'/%3E%3Cstop offset='0.48' stop-color='%23162230'/%3E%3Cstop offset='0.78' stop-color='%23283741'/%3E%3Cstop offset='1' stop-color='%2333443c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='320' height='180' fill='url(%23sky)'/%3E%3Crect x='22' y='14' width='2' height='2' fill='%23dbe8ff' opacity='.8'/%3E%3Crect x='58' y='28' width='2' height='2' fill='%23fff6d6' opacity='.65'/%3E%3Crect x='94' y='11' width='2' height='2' fill='%23ffffff' opacity='.9'/%3E%3Crect x='132' y='22' width='1' height='1' fill='%23cde0ff' opacity='.7'/%3E%3Crect x='166' y='9' width='2' height='2' fill='%23ffffff' opacity='.75'/%3E%3Crect x='204' y='30' width='2' height='2' fill='%23dbe8ff' opacity='.6'/%3E%3Crect x='240' y='16' width='1' height='1' fill='%23ffffff' opacity='.8'/%3E%3Crect x='290' y='24' width='2' height='2' fill='%23fff6d6' opacity='.75'/%3E%3Crect x='254' y='18' width='24' height='24' fill='%23d8e4dc' opacity='.18'/%3E%3Crect x='258' y='22' width='16' height='16' fill='%23eef3e8'/%3E%3Crect x='262' y='26' width='4' height='4' fill='%23c9d4c4'/%3E%3Crect x='268' y='32' width='3' height='3' fill='%23c9d4c4'/%3E%3Crect x='16' y='54' width='48' height='6' fill='%2399b0b8' opacity='.16'/%3E%3Crect x='24' y='48' width='30' height='6' fill='%2399b0b8' opacity='.14'/%3E%3Crect x='110' y='62' width='64' height='7' fill='%23a6bec4' opacity='.14'/%3E%3Crect x='124' y='56' width='36' height='6' fill='%23a6bec4' opacity='.12'/%3E%3Crect x='210' y='70' width='58' height='6' fill='%239bb3b5' opacity='.15'/%3E%3Cpath d='M0 132h16v-10h16v-12h16v-8h16v8h16v14h16v-6h16v-16h24v-8h16v8h16v18h24v-10h16v-14h16v-8h16v12h16v14h24v-6h16v58H0z' fill='%231e2a2e'/%3E%3Crect x='0' y='118' width='320' height='16' fill='%238aa3a0' opacity='.14'/%3E%3Crect x='0' y='128' width='320' height='12' fill='%239fb8b0' opacity='.16'/%3E%3Cpath d='M0 180v-30h12v-10h8v-10h4v-6h4v6h4v10h8v10h14v-12h8v-8h4v-6h4v6h4v8h8v12h18v-8h8v-10h4v-8h4v8h4v10h8v8h16v-12h6v-8h4v-4h4v4h4v8h6v12h18v-10h8v-10h4v-6h4v6h4v10h8v10h18v-8h8v-10h4v-8h4v8h4v10h8v8h18v-12h8v-8h4v-6h4v6h4v8h8v12h14v30z' fill='%23141f18'/%3E%3Crect x='0' y='162' width='320' height='4' fill='%232e5427'/%3E%3Crect x='0' y='166' width='320' height='14' fill='%23241911'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      image-rendering: pixelated;
+    }
+
+
+
+    main {
+      width: min(1000px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 24px 0 56px;
+    }
+
+    .stack { display: grid; gap: 16px; }
+
+    .panel {
+      background: rgba(46, 46, 46, .94);
+      border: 3px solid #0a0a0a;
+      box-shadow: inset 3px 3px 0 var(--bevel-hi), inset -3px -3px 0 var(--bevel-lo), 0 6px 0 rgba(0,0,0,.45);
+      padding: 18px 20px;
+    }
+
+    .panel-compact {
+      padding: 12px 16px;
+      background: rgba(32, 36, 34, .96);
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 4px 2px 2px;
+    }
+
+    .eyebrow {
+      font: 700 10px/1.2 var(--font-ui);
+      color: var(--diamond);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0 #082320;
+    }
+
+    h1 {
+      margin: 0;
+      font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.1 var(--font-ui);
+      color: #fff;
+      text-shadow: 4px 4px 0 #0a0f0c;
+    }
+
+    .lede {
+      margin: 8px 0 0;
+      color: #dde5d8;
+      font-size: 13px;
+      max-width: 580px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font: 700 14px/1.3 var(--font-ui);
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #101010;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font: 700 12px/1.3 var(--font-ui);
+      color: var(--diamond);
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #0a0a0a;
+    }
+
+    p { margin: 5px 0; }
+
+    /* Top-right status pill Doubles as Server Settings toggle */
+    .status-btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(20, 20, 20, .94);
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #080808, inset -2px -2px 0 #4d4d4d;
+      font: 600 11.5px/1.2 var(--font-ui);
+      color: #e4e9e0;
+      text-transform: none;
+      text-shadow: 1px 1px 0 #000;
+      cursor: pointer;
+    }
+    .status-btn:hover { border-color: var(--diamond); filter: none; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 1px solid #0a0a0a;
+      box-shadow: 0 0 8px var(--gold);
+      flex: 0 0 auto;
+    }
+    .dot.online { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+    /* Pixel Railway Hero Track */
+    .track-card {
+      background: #141a1d;
+      border: 3px solid #0a0a0a;
+      box-shadow: inset 3px 3px 0 #0c0f11, inset -2px -2px 0 #445259;
+      padding: 16px 18px 14px;
+    }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .track-stage {
+      position: relative;
+      height: 76px;
+      background: linear-gradient(180deg, #1b2633 0%, #24323b 62%, #2c382c 62%, #241911 100%);
+      border: 2px solid #090909;
+      overflow: hidden;
+    }
+
+    /* Pixel fog bank that slides over Track 1 during blackout */
+    .track-fog {
+      position: absolute;
+      left: 16%;
+      right: 46%;
+      top: 0;
+      bottom: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(175, 198, 204, .22) 0 18px,
+        rgba(155, 180, 188, .12) 18px 36px
+      );
+      opacity: 0;
+      transition: opacity .35s ease;
+      pointer-events: none;
+    }
+    .track-stage.foggy .track-fog { opacity: 1; }
+
+    /* Rails & sleepers */
+    .rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      height: 4px;
+      background: #a5adb5;
+      box-shadow: 0 3px 0 #5b6269;
+    }
+    .sleepers {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 15px;
+      height: 5px;
+      background: repeating-linear-gradient(90deg, #4f3320 0 10px, transparent 10px 22px);
+    }
+
+    /* Station pins */
+    .station-pin {
+      position: absolute;
+      bottom: 4px;
+      transform: translateX(-50%);
+      text-align: center;
+      font: 700 10px/1.1 var(--font-ui);
+      color: #edf3e8;
+      text-shadow: 1px 1px 0 #000;
+    }
+    .station-pin .roof {
+      width: 24px;
+      height: 12px;
+      margin: 0 auto 24px;
+      background: #8f3d2f;
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #c9624f;
+    }
+    .station-pin.mid .roof { background: #3f6e8f; box-shadow: inset 2px 2px 0 #6ca9d4; }
+
+    /* Blocky Train 1 & Train 2 */
+    .pixel-train {
+      position: absolute;
+      bottom: 26px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      transition: left .4s ease, opacity .25s ease;
+    }
+    .car {
+      width: 22px;
+      height: 14px;
+      background: #47b53c;
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #82e377;
+    }
+    .car.alt { background: #4da6e0; box-shadow: inset 2px 2px 0 #8fd0f7; }
+    .ghost-badge {
+      position: absolute;
+      top: -18px;
+      left: 12px;
+      padding: 1px 5px;
+      background: var(--redstone);
+      color: #fff;
+      border: 2px solid #0a0a0a;
+      font: 700 10px/1.2 var(--font-ui);
+      display: none;
+    }
+    .track-stage.foggy .train-one { opacity: .45; filter: saturate(.2); }
+    .track-stage.foggy .ghost-badge { display: block; animation: blink 1s steps(2) infinite; }
+
+    @keyframes blink { 50% { opacity: .35; } }
+
+    .track-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #d7e3d4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .buffer-pill {
+      padding: 3px 8px;
+      background: #1d2b24;
+      border: 2px solid #0a0a0a;
+      color: var(--diamond);
+      font: 700 11px/1.2 var(--font-ui);
+    }
+
+    /* Step pill badge */
+    .step-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      margin-right: 8px;
+      background: var(--emerald);
+      color: #0b2408;
+      border: 2px solid #0a0a0a;
+      font: 700 11px/1.1 var(--font-ui);
+      vertical-align: middle;
+    }
+
+    /* Preset scenario buttons */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    button.preset {
+      background: #2b3033;
+      text-shadow: 1px 1px 0 #000;
+      box-shadow: inset 2px 2px 0 #626b70, inset -2px -2px 0 #111415, 0 3px 0 rgba(0,0,0,.4);
+      padding: 10px 10px;
+      text-align: left;
+      text-transform: none;
+      line-height: 1.3;
+    }
+    button.preset strong { display: block; font-size: 12px; color: #fff; margin-bottom: 2px; }
+    button.preset span { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); }
+    button.preset.good:hover { border-color: var(--emerald); }
+    button.preset.warn:hover { border-color: var(--gold); }
+    button.preset.bad:hover { border-color: var(--redstone); }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    label {
+      display: block;
+      color: #d6dcd2;
+      font: 600 11.5px/1.25 var(--font-ui);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      text-shadow: 1px 1px 0 #111;
+    }
+
+    input, select {
+      width: 100%;
+      margin-top: 6px;
+      min-height: 40px;
+      background: var(--slot-bg);
+      color: var(--text);
+      border: 2px solid #090909;
+      box-shadow: inset 2px 2px 0 #050505, inset -2px -2px 0 #555;
+      padding: 7px 10px;
+      font: 400 13px/1.3 var(--font-ui);
+      border-radius: 0;
+    }
+
+    input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--diamond);
+      outline-offset: 2px;
+    }
+
+    .inline { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+    .inline > label { flex: 1; min-width: 220px; }
+
+    button {
+      border: 2px solid #0a0a0a;
+      border-radius: 0;
+      background: #47b53c;
+      color: #fff;
+      text-shadow: 2px 2px 0 #1a4b15;
+      box-shadow: inset 3px 3px 0 #82e377, inset -3px -3px 0 #23641c, 0 3px 0 rgba(0,0,0,.45);
+      padding: 10px 15px;
+      min-height: 40px;
+      font: 700 11.5px/1.2 var(--font-ui);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .05s ease, filter .1s ease;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 2px 2px 0 #23641c, inset -2px -2px 0 #82e377; }
+    button.secondary {
+      background: #6c7070;
+      text-shadow: 2px 2px 0 #292b2b;
+      box-shadow: inset 3px 3px 0 #a3a8a8, inset -3px -3px 0 #3c3e3e, 0 3px 0 rgba(0,0,0,.45);
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.7); }
+
+    /* Hero verdict strip for live & replay */
+    .metric {
+      padding: 13px 14px;
+      background: var(--slot-bg);
+      border: 2px solid #090909;
+      box-shadow: inset 3px 3px 0 #070707, inset -2px -2px 0 #525252;
+    }
+    .metric > span {
+      display: block;
+      color: var(--muted);
+      font: 600 10.5px/1.2 var(--font-ui);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      font: 700 19px/1.2 var(--font-ui);
+      color: #fff;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .big {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font: 700 17px/1.2 var(--font-ui);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .lamp {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      border: 2px solid #0a0a0a;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: var(--panel-dark);
+      border: 2px solid #090909;
+      box-shadow: inset 2px 2px 0 #0b0b0b, inset -2px -2px 0 #4f4f4f;
+    }
+    .bar input[type=range] {
+      flex: 1;
+      min-width: 140px;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      accent-color: var(--emerald);
+    }
+    .bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      cursor: pointer;
+      color: #f0f0f0;
+      font-size: 12px;
+      text-transform: none;
+    }
+    .bar input[type=checkbox] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      flex: 0 0 auto;
+      cursor: pointer;
+      background: var(--slot-bg);
+      border: 2px solid #090909;
+      box-shadow: inset 2px 2px 0 #070707, inset -2px -2px 0 #5c5c5c;
+      border-radius: 0;
+    }
+    .bar input[type=checkbox]:checked {
+      background-color: var(--redstone);
+      box-shadow: inset 2px 2px 0 #ff8d85, inset -2px -2px 0 var(--redstone-dk), 0 0 10px rgba(234,72,63,.55);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='2' height='2' fill='%23fff'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23fff'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%23fff'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    details {
+      background: rgba(20, 20, 20, .65);
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #090909, inset -2px -2px 0 #444;
+      padding: 10px 12px;
+    }
+    summary {
+      cursor: pointer;
+      font: 700 11.5px/1.2 var(--font-ui);
+      color: var(--diamond);
+      text-transform: uppercase;
+      user-select: none;
+    }
+    details[open] > summary { margin-bottom: 10px; }
+
+    .muted { color: var(--muted); font-size: 12px; }
+    .small { font-size: 11px; }
+    .error { color: #ff8a82; font-weight: 600; }
+    .success { color: #7df07d; font-weight: 600; }
+    .hidden { display: none !important; }
+
+    .notice {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #1b2826;
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #3f635d, inset -2px -2px 0 #0e1615;
+      color: #d8ece8;
+      font-size: 12px;
+    }
+
+    .trip-id {
+      overflow-wrap: anywhere;
+      font: 700 12px/1.2 var(--font-ui);
+      color: var(--diamond);
+    }
+
+    .backup-list { display: grid; gap: 8px; padding: 0; margin: 10px 0 0; list-style: none; }
+    .backup-list li {
+      padding: 10px 12px;
+      background: #232724;
+      border: 2px solid #0a0a0a;
+      box-shadow: inset 2px 2px 0 #4a524c, inset -2px -2px 0 #101210;
+      font-size: 12.5px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 8px;
+      background: #101514;
+      border: 2px solid #0a0a0a;
+    }
+
+    /* Custom Minecraft popup dropdowns */
+    .mc-select-wrap, .mc-input-wrap { position: relative; display: block; }
+    .mc-select-wrap { margin-top: 6px; }
+    .mc-select-btn {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #2c2c2c;
+      color: var(--text);
+      border: 2px solid #090909;
+      box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #101010;
+      padding: 7px 10px;
+      font: 400 13px/1.25 var(--font-ui);
+      text-transform: none;
+      text-shadow: 1px 1px 0 #000;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mc-select-btn:hover { background: #383838; border-color: var(--emerald); filter: none; }
+    .mc-select-btn:active { transform: none; box-shadow: inset 2px 2px 0 #101010, inset -2px -2px 0 #666; }
+    .mc-arrow {
+      width: 12px;
+      height: 8px;
+      flex: 0 0 auto;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='12' height='2' fill='%23f3f4ef'/%3E%3Crect x='2' y='2' width='8' height='2' fill='%23f3f4ef'/%3E%3Crect x='4' y='4' width='4' height='2' fill='%23f3f4ef'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%23f3f4ef'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+    .mc-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 60;
+      list-style: none;
+      margin: 0;
+      padding: 4px;
+      background: #232323;
+      border: 3px solid #090909;
+      box-shadow: inset 2px 2px 0 #707070, inset -2px -2px 0 #101010, 0 8px 0 rgba(0,0,0,.55);
+      display: none;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .mc-menu.open { display: block; }
+    .mc-option {
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 400 12.5px/1.25 var(--font-ui);
+      color: var(--text);
+      border: 2px solid transparent;
+    }
+    .mc-option small { color: var(--muted); font-size: 10.5px; }
+    .mc-option:hover, .mc-option[aria-selected="true"] {
+      background: #3d7d34;
+      color: #fff;
+      border-color: #0a0a0a;
+      box-shadow: inset 2px 2px 0 #82e377, inset -2px -2px 0 #23541d;
+    }
+    .mc-option:hover small, .mc-option[aria-selected="true"] small { color: #dff7dc; }
+    .mc-input-wrap input { padding-right: 34px; }
+    .mc-input-wrap .mc-arrow-btn {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 28px;
+      min-height: 32px;
+      height: 32px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      background: #323232;
+      box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #111;
+    }
+    .mc-native-hidden {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 1px !important;
+      height: 1px !important;
+    }
+
+    .footer {
+      color: #c6d0c1;
+      font-size: 11px;
+      text-align: center;
+      text-shadow: 1px 1px 0 #000;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 740px) {
+      .grid2, .grid4, .field-grid, .preset-row { grid-template-columns: 1fr; }
+      .inline { align-items: stretch; flex-direction: column; }
+      main { padding-top: 16px; }
+    }
+  
+    .fog-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 12px; margin-bottom: 12px;
+      background: #1a212b; border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 #2e3b4e, inset -2px -2px 0 #0c1015;
+    }
+    .fog-bar .fog-text { font-size: 13px; color: #dbe7f3; }
+    .fog-bar .fog-text small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .fog-badge {
+      display: inline-block; padding: 2px 8px; margin-right: 6px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      border: 2px solid #000; background: #2d5a34; color: #d5f5d9;
+    }
+    .fog-badge.haze { background: #6b5320; color: #ffeaad; }
+    .fog-badge.fog, .fog-badge.dense_fog { background: #7a2923; color: #ffd4d1; }
+    .fog-badge.unknown { background: #3b444f; color: #d0d8e0; }
+    .mc-menu { max-height: 260px; overflow-y: auto; }
+    .mc-menu-head { padding: 6px 10px; font-size: 10px; color: #9ec0dc; background: #141b23; border-bottom: 2px solid #000; position: sticky; top: 0; z-index: 2; }
+  
+    details.sim-details { padding: 14px 18px; }
+    details.sim-details > summary.sim-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; font-size: 14px; color: #dbe7f3;
+      padding: 4px 0; border: none; background: transparent;
+    }
+    details.sim-details > summary.sim-summary::-webkit-details-marker { display: none; }
+    details.sim-details > summary.sim-summary::after {
+      content: "OPEN ▾"; font-size: 11px; color: #9ec0dc;
+      border: 2px solid #000; background: #1a212b; padding: 3px 8px;
+      box-shadow: inset 1px 1px 0 #3a4a5e;
+    }
+    details.sim-details[open] > summary.sim-summary::after { content: "CLOSE ▴"; }
+    .footer {
+      background: rgba(18, 22, 27, 0.85); border: 2px solid #000;
+      padding: 8px 12px; display: inline-block; margin: 4px auto 12px;
+      color: #c8d4df;
+    }
+  
+    .hero-right { display: flex; align-items: center; gap: 12px; }
+    .mc-witch {
+      width: 64px; height: 76px; flex: 0 0 auto; cursor: pointer;
+      filter: drop-shadow(3px 4px 0 rgba(0,0,0,0.65));
+      transition: transform 0.15s ease;
+    }
+    .mc-witch:hover { transform: translateY(-2px); }
+    .mc-witch .pupil { transition: transform 0.05s linear; }
+  
+    .world-mobs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    main.stack { position: relative; z-index: 1; }
+    .mc-mob {
+      position: fixed; bottom: 52px; left: 0; width: 34px; height: 46px;
+      will-change: transform; opacity: 0.9;
+      filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.45));
+    }
+    .mc-mob.creeper { width: 28px; height: 42px; opacity: 0.85; }
+    .mc-mob .panic {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      font: 700 11px/1 var(--font-ui); color: #ffea85; opacity: 0;
+      text-shadow: 2px 2px 0 #000; transition: opacity 0.12s ease;
+    }
+    .mc-mob.fleeing .panic { opacity: 1; }
+    .mc-mob svg { width: 100%; height: 100%; display: block; transition: transform 0.12s ease; }
+    .mc-mob.flip svg { transform: scaleX(-1); }
+    .mc-wisp {
+      position: fixed; width: 8px; height: 8px; background: #7de8e0;
+      box-shadow: 0 0 10px 2px rgba(125,232,224,0.55);
+      opacity: 0.65; will-change: transform;
+    }
+    @media (max-width: 720px) {
+      .mc-mob { opacity: 0.45; }
+    }
+  
+    #mcWorldBg {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 0; display: block;
+    }
+    .world-mobs { z-index: 0; }
+  
+    .mc-village {
+      position: fixed; bottom: 52px; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 0 28px; pointer-events: none; z-index: 0; opacity: 0.9;
+    }
+    .mc-village svg { display: block; filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.45)); }
+    .mc-village .window-glow { animation: torchFlicker 2.8s infinite ease-in-out; }
+    @keyframes torchFlicker {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.68; }
+    }
+    @media (max-width: 720px) {
+      .mc-village { padding: 0 8px; opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+<canvas id="mcWorldBg" aria-hidden="true"></canvas>
+<div class="world-mobs" aria-hidden="true">
+  <!-- Cozy Minecraft Village on the ground -->
+  <div class="mc-village">
+    <div style="display:flex;align-items:flex-end;gap:14px">
+      <!-- Left cottage -->
+      <svg width="78" height="62" viewBox="0 0 13 10" shape-rendering="crispEdges">
+        <rect x="0" y="3" width="13" height="1" fill="#5c3a21"/>
+        <rect x="1" y="2" width="11" height="1" fill="#6f4729"/>
+        <rect x="2" y="1" width="9" height="1" fill="#7d5232"/>
+        <rect x="4" y="0" width="5" height="1" fill="#8b5e3b"/>
+        <rect x="2" y="4" width="9" height="6" fill="#c7b28a"/>
+        <rect x="2" y="4" width="1" height="6" fill="#6e4b2e"/>
+        <rect x="10" y="4" width="1" height="6" fill="#6e4b2e"/>
+        <rect x="2" y="8" width="9" height="2" fill="#6b6e72"/>
+        <rect x="5" y="6" width="2" height="4" fill="#4f331e"/>
+        <rect class="window-glow" x="8" y="5" width="2" height="2" fill="#ffcf5c"/>
+      </svg>
+      <!-- Street torch lamp -->
+      <svg width="16" height="46" viewBox="0 0 3 9" shape-rendering="crispEdges">
+        <rect x="1" y="2" width="1" height="7" fill="#593a22"/>
+        <rect class="window-glow" x="0" y="0" width="3" height="2" fill="#ffdd6e"/>
+        <rect x="1" y="0" width="1" height="1" fill="#fff6cc"/>
+      </svg>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:14px">
+      <!-- Small village well -->
+      <svg width="46" height="42" viewBox="0 0 8 7" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="8" height="1" fill="#6b6e72"/>
+        <rect x="1" y="1" width="1" height="3" fill="#593a22"/>
+        <rect x="6" y="1" width="1" height="3" fill="#593a22"/>
+        <rect x="1" y="4" width="6" height="3" fill="#7a7d82"/>
+        <rect x="2" y="4" width="4" height="1" fill="#3a6ea5"/>
+      </svg>
+      <!-- Right blacksmith / house -->
+      <svg width="86" height="66" viewBox="0 0 14 11" shape-rendering="crispEdges">
+        <rect x="0" y="3" width="14" height="1" fill="#4f311c"/>
+        <rect x="1" y="2" width="12" height="1" fill="#633e24"/>
+        <rect x="3" y="1" width="8" height="1" fill="#784d2e"/>
+        <rect x="5" y="0" width="4" height="1" fill="#8b5e3b"/>
+        <rect x="1" y="4" width="12" height="7" fill="#9ea2a6"/>
+        <rect x="1" y="4" width="1" height="7" fill="#5e4028"/>
+        <rect x="12" y="4" width="1" height="7" fill="#5e4028"/>
+        <rect x="1" y="9" width="12" height="2" fill="#5b5f63"/>
+        <rect x="3" y="6" width="2" height="5" fill="#452b18"/>
+        <rect class="window-glow" x="7" y="5" width="3" height="2" fill="#ffcf5c"/>
+        <rect x="8" y="5" width="1" height="2" fill="#ffe999"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Villager (scurries away when hovered near) -->
+  <div class="mc-mob" id="mobVillager" data-x="0.12" data-dir="1">
+    <span class="panic">!</span>
+    <svg viewBox="0 0 10 14" shape-rendering="crispEdges">
+      <rect x="2" y="0" width="6" height="5" fill="#b89378"/>
+      <rect x="2" y="0" width="6" height="1" fill="#8b684f"/>
+      <rect x="3" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="6" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="4" y="3" width="2" height="3" fill="#9a7256"/>
+      <rect x="1" y="5" width="8" height="6" fill="#6b4428"/>
+      <rect x="3" y="5" width="4" height="6" fill="#54331c"/>
+      <rect x="2" y="11" width="2" height="3" fill="#422a1b"/>
+      <rect x="6" y="11" width="2" height="3" fill="#422a1b"/>
+    </svg>
+  </div>
+
+  <!-- Creeper (shyly backs away on pointer hover) -->
+  <div class="mc-mob creeper" id="mobCreeper" data-x="0.86" data-dir="-1">
+    <span class="panic">!</span>
+    <svg viewBox="0 0 8 14" shape-rendering="crispEdges">
+      <rect x="1" y="0" width="6" height="5" fill="#4da644"/>
+      <rect x="1" y="0" width="2" height="1" fill="#6bc25e"/>
+      <rect x="5" y="1" width="2" height="1" fill="#3c8a35"/>
+      <rect x="2" y="1" width="1" height="1" fill="#101810"/>
+      <rect x="5" y="1" width="1" height="1" fill="#101810"/>
+      <rect x="3" y="2" width="2" height="2" fill="#101810"/>
+      <rect x="2" y="3" width="1" height="2" fill="#101810"/>
+      <rect x="5" y="3" width="1" height="2" fill="#101810"/>
+      <rect x="2" y="5" width="4" height="6" fill="#459c3c"/>
+      <rect x="1" y="11" width="2" height="3" fill="#367a2f"/>
+      <rect x="5" y="11" width="2" height="3" fill="#367a2f"/>
+    </svg>
+  </div>
+
+
+  <!-- Farmer Villager (straw hat) -->
+  <div class="mc-mob" id="mobFarmer">
+    <span class="panic">!</span>
+    <svg viewBox="0 0 10 14" shape-rendering="crispEdges">
+      <rect x="1" y="0" width="8" height="1" fill="#d9b64e"/>
+      <rect x="2" y="-1" width="6" height="1" fill="#e8c860"/>
+      <rect x="2" y="1" width="6" height="4" fill="#b89378"/>
+      <rect x="3" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="6" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="4" y="3" width="2" height="3" fill="#9a7256"/>
+      <rect x="1" y="5" width="8" height="6" fill="#7a542f"/>
+      <rect x="2" y="9" width="6" height="2" fill="#4d7a36"/>
+      <rect x="2" y="11" width="2" height="3" fill="#422a1b"/>
+      <rect x="6" y="11" width="2" height="3" fill="#422a1b"/>
+    </svg>
+  </div>
+
+  <!-- Librarian Villager (white robe) -->
+  <div class="mc-mob" id="mobLibrarian">
+    <span class="panic">!</span>
+    <svg viewBox="0 0 10 14" shape-rendering="crispEdges">
+      <rect x="2" y="0" width="6" height="5" fill="#b89378"/>
+      <rect x="2" y="0" width="6" height="1" fill="#8b684f"/>
+      <rect x="3" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="6" y="2" width="1" height="1" fill="#2e5e2e"/>
+      <rect x="4" y="3" width="2" height="3" fill="#9a7256"/>
+      <rect x="1" y="5" width="8" height="6" fill="#dcd9d2"/>
+      <rect x="4" y="5" width="2" height="6" fill="#b3aea4"/>
+      <rect x="2" y="11" width="2" height="3" fill="#4f4a45"/>
+      <rect x="6" y="11" width="2" height="3" fill="#4f4a45"/>
+    </svg>
+  </div>
+
+  <!-- Two soft night fireflies -->
+  <div class="mc-wisp" id="wispA"></div>
+  <div class="mc-wisp" id="wispB"></div>
+</div>
+<noscript><p style="padding:16px">Fog Mode requires JavaScript to run its replay and connect to AWS.</p></noscript>
+<main class="stack">
+
+  <!-- Clean Hero Header + click status pill for server settings -->
+  <header>
+    <div>
+      <h1>FOG MODE</h1>
+      <p class="lede">When winter fog stops live train updates, Fog Mode warns you before you miss your connection.</p>
+    </div>
+    <div class="hero-right">
+      <svg id="mcWitch" class="mc-witch" viewBox="0 0 16 19" shape-rendering="crispEdges" role="img" aria-label="Interactive Minecraft Witch">
+        <!-- Crooked hat tip & upper crown -->
+        <rect x="7" y="0" width="2" height="1" fill="#1b1a1f"/>
+        <rect x="6" y="1" width="4" height="2" fill="#232229"/>
+        <rect x="5" y="3" width="6" height="2" fill="#2a2931"/>
+        <!-- Hat band (purple) + emerald buckle -->
+        <rect x="4" y="5" width="8" height="1" fill="#6b3fa0"/>
+        <rect x="7" y="5" width="2" height="1" fill="#46d160"/>
+        <!-- Hat brim -->
+        <rect x="1" y="6" width="14" height="2" fill="#1f1e24"/>
+        <rect x="2" y="6" width="12" height="1" fill="#32313b"/>
+        <!-- Head / face -->
+        <rect x="3" y="8" width="10" height="7" fill="#b99c8c"/>
+        <rect x="3" y="8" width="10" height="1" fill="#8b7163"/>
+        <rect x="3" y="14" width="10" height="1" fill="#9a7f70"/>
+        <!-- Eyebrows -->
+        <rect x="4" y="9" width="3" height="1" fill="#2c2420"/>
+        <rect x="9" y="9" width="3" height="1" fill="#2c2420"/>
+        <!-- Eye whites (left & right) -->
+        <rect x="4" y="10" width="3" height="2" fill="#f3f3f3"/>
+        <rect x="9" y="10" width="3" height="2" fill="#f3f3f3"/>
+        <!-- Tracking pupils -->
+        <rect id="witchPupilL" class="pupil" x="5" y="10" width="1.4" height="1.6" fill="#5e2a84"/>
+        <rect id="witchPupilR" class="pupil" x="10" y="10" width="1.4" height="1.6" fill="#5e2a84"/>
+        <!-- Iconic villager/witch nose + wart -->
+        <rect x="7" y="11" width="2" height="4" fill="#9c7e6e"/>
+        <rect x="7" y="14" width="2" height="1" fill="#7d6254"/>
+        <rect x="8" y="12" width="1" height="1" fill="#5c8a3a"/>
+        <!-- Robe shoulders -->
+        <rect x="2" y="15" width="12" height="4" fill="#462863"/>
+        <rect x="5" y="15" width="6" height="4" fill="#341d4a"/>
+        <rect x="7" y="15" width="2" height="3" fill="#46d160"/>
+      </svg>
+      <div id="settingsToggle" class="status-btn" style="cursor:default" title="Backend status">
+        <span id="apiDot" class="dot"></span>
+        <span id="modeLabel">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden-by-default Server Settings drawer (no ugly box cluttering top of page) -->
+  <section id="serverDrawer" class="panel panel-compact hidden" aria-labelledby="connectTitle">
+    <div class="inline">
+      <label id="connectTitle">AWS Server URL
+        <input id="apiUrl" type="url" inputmode="url" value="https://dx74w4yfsa.execute-api.ap-southeast-2.amazonaws.com" placeholder="https://xxxxxxxx.execute-api.ap-southeast-2.amazonaws.com">
+      </label>
+      <button id="connect" type="button">Connect</button>
+    </div>
+    <div id="connectNote" class="muted small" style="margin-top:6px" aria-live="polite">Click Connect to switch from demo mode to your live AWS backend.</div>
+  </section>
+
+  <!-- Instant 3-Second Visual Story: Pixel Railway Track -->
+  <section class="track-card" aria-label="Journey visual">
+    <div class="track-meta">
+      <strong style="font-size:12px;color:#fff;text-transform:uppercase">Your 2-Train Journey</strong>
+      <span id="bufferBadge" class="buffer-pill">Transfer gap: 30 min</span>
+    </div>
+    <div id="trackStage" class="track-stage">
+      <div class="track-fog"></div>
+      <div class="sleepers"></div>
+      <div class="rail"></div>
+
+      <div class="station-pin" style="left:10%">
+        <div class="roof"></div>
+        <span id="stOrigin">NDLS</span>
+      </div>
+      <div class="station-pin mid" style="left:54%">
+        <div class="roof"></div>
+        <span id="stTransfer">CNB</span>
+      </div>
+      <div class="station-pin" style="left:90%">
+        <div class="roof"></div>
+        <span id="stDest">LKO</span>
+      </div>
+
+      <!-- Train 1 glides along track; turns into pulsing ? ghost in fog blackout -->
+      <div id="trainOne" class="pixel-train train-one" style="left:18%">
+        <span class="ghost-badge">? NO GPS</span>
+        <div class="car"></div><div class="car"></div>
+      </div>
+
+      <!-- Train 2 waiting at transfer station -->
+      <div class="pixel-train" style="left:58%">
+        <div class="car alt"></div><div class="car alt"></div>
+      </div>
+    </div>
+    <div class="track-caption">
+      <span id="storyLine">Your journey changes trains at the middle stop. Enter your trains below to check live fog risk.</span>
+    </div>
+  </section>
+
+  <!-- STEP 2: Try Your Own Trip -->
+  <section class="panel" aria-labelledby="tripTitle">
+    <h2 id="tripTitle"><span class="step-badge">1</span>Check Your Connection</h2>
+    <p class="muted small" id="stationCatalogStatus" style="margin:0 0 12px">Pick any Indian Railways station for your journey.</p>
+    <form id="tripForm" class="stack">
+      <div class="field-grid">
+        <label>From<input id="origin" required maxlength="50" value="New Delhi" autocomplete="off"></label>
+        <label>Change At<input id="transfer" required maxlength="50" value="Kanpur Central" autocomplete="off"></label>
+        <label>To<input id="dest" required maxlength="50" value="Lucknow" autocomplete="off"></label>
+      </div>
+      <div class="field-grid">
+        <label>Train 1 Arrives<input id="arr1" required type="time" value="05:10"></label>
+        <label>Train 2 Departs<input id="dep2" required type="time" value="05:40"></label>
+        <label>Walking Pace<select id="mobility"><option value="normal">Normal walk</option><option value="luggage">With heavy luggage</option><option value="wheelchair">Wheelchair-accessible</option></select></label>
+      </div>
+      <div class="field-grid">
+        <label>Arrival Platform<input id="arrPf" type="number" required min="1" max="500" step="1" value="3"></label>
+        <label>Departure Platform<input id="depPf" type="number" required min="1" max="500" step="1" value="4"></label>
+        <div style="display:flex;align-items:end"><button id="createTrip" type="submit" style="width:100%" disabled>Check Connection</button></div>
+      </div>
+      <div id="transferCalNote" class="muted small" style="color:#9ad7a1">Typical winter delay at CNB: ~15 min (sometimes up to 104 min in heavy fog).</div>
+      <div id="tripMessage" class="muted small" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- STEP 3: Check Live Risk with One-Click Presets -->
+  <section id="observationPanel" class="panel hidden" aria-labelledby="observationTitle">
+    <div class="topline">
+      <div>
+        <h2 id="observationTitle" style="margin-bottom:4px"><span class="step-badge">2</span>Connection Risk & Live Fog</h2>
+        <div class="trip-id" id="tripId"></div>
+      </div>
+      <button class="secondary" id="refreshTrip" type="button">Refresh</button>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset good" data-preset="clear">
+        <strong>Clear Morning</strong>
+        <span>0 min delay · good visibility</span>
+      </button>
+      <button type="button" class="preset warn" data-preset="fog">
+        <strong>Fog Blackout</strong>
+        <span>10 min delay · GPS lost 35m ago</span>
+      </button>
+      <button type="button" class="preset bad" data-preset="late">
+        <strong>Major Delay + PF Switch</strong>
+        <span>45 min delay · moved to PF 7</span>
+      </button>
+    </div>
+
+    <div class="fog-bar" id="liveFogBar">
+      <div class="fog-text">
+        <span class="fog-badge unknown" id="fogBadge">Live Fog</span>
+        <span id="liveFogText">Click Fetch to load live visibility at your transfer station (Open-Meteo).</span>
+        <small id="liveFogMeta">Free real-time weather feed · auto-fills Visibility (km) below</small>
+      </div>
+      <button type="button" class="secondary" id="fetchLiveFog">Fetch Live Fog</button>
+    </div>
+
+    <form id="pingForm" class="stack">
+      <div class="inline">
+        <label>Current Delay (minutes)<input id="delay" type="number" min="0" max="10080" step="0.1" required value="10"></label>
+        <button id="submitObservation" type="submit">Check Risk</button>
+      </div>
+
+      <details>
+        <summary>More options (fog, platform, old GPS time)</summary>
+        <div class="field-grid">
+          <label>Visibility (km)<input id="visibility" type="number" min="0" max="100" step="0.1" placeholder="e.g. 0.4"></label>
+          <label>Current Platform<input id="currentPf" type="number" min="1" max="500" step="1" placeholder="e.g. 3"></label>
+          <label>Last GPS Time<input id="observedAt" type="datetime-local"></label>
+        </div>
+      </details>
+
+      <div id="pingMessage" class="muted small" role="status" aria-live="polite"></div>
+    </form>
+
+    <div id="liveResult" class="hidden" style="margin-top:16px">
+      <div class="grid4">
+        <div class="metric"><span>Status</span><strong id="liveState">—</strong></div>
+        <div class="metric"><span>Chance to Miss</span><strong id="liveProbability">—</strong></div>
+        <div class="metric"><span>Last GPS Update</span><strong id="liveStale">—</strong></div>
+        <div class="metric"><span>Signal Quality</span><strong id="liveHealth">—</strong></div>
+      </div>
+
+      <h3 style="margin-top:14px">Backup Trains</h3>
+      <div id="liveBackups" class="muted small">No backup needed yet.</div>
+
+      <details style="margin-top:14px">
+        <summary>Technical details</summary>
+        <small id="liveCI" class="muted small" style="display:block">95% Monte Carlo sampling interval —</small>
+        <p id="liveExplain" class="notice"></p>
+        <p id="liveModelNote" class="muted small">Intervals measure Monte Carlo sampling error only; drift sensitivity spans 0.5×–1.5×. Calibrated on 1.64M winter 2025–26 rows (5,975 stations) and CNB Sep 2024 holdout.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Optional Collapsible Simulation Demo -->
+  <details id="simDetails" class="panel sim-details">
+    <summary class="sim-summary">
+      <span><strong>Try the Simulation Demo</strong> <small class="muted" style="font-weight:400">· Watch what happens when GPS goes dark in fog</small></span>
+    </summary>
+    <div class="stack" style="margin-top:14px">
+
+    <div class="topline">
+      <div>
+        <h3 id="replayTitle" style="margin-bottom:4px">Fog Blackout Replay (CNB–LKO)</h3>
+        <p class="muted small" style="margin:0">Normal apps freeze on old delay data. Fog Mode tracks the growing uncertainty.</p>
+      </div>
+      <strong id="clock" class="trip-id">--:--</strong>
+    </div>
+
+    <div class="bar">
+      <button id="play" type="button">Play</button>
+      <input id="seek" type="range" min="0" max="0" value="0" aria-label="Replay time">
+      <label><input id="chaos" type="checkbox"> Simulate GPS blackout at 05:00</label>
+    </div>
+
+    <div class="grid2">
+      <div class="metric">
+        <span>Normal App (Assumes No Change)</span>
+        <div class="big" id="naive">—</div>
+        <p class="muted small" id="naiveNote"></p>
+      </div>
+      <div class="metric">
+        <span>Fog Mode (Warns During Blackouts)</span>
+        <div class="big" id="fog">—</div>
+        <p class="muted small" id="fogNote"></p>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="topline">
+        <h3 style="margin:0">Chance You'll Miss It</h3>
+        <span id="riskGuide" class="muted small">Risk guide: amber above 55% · red above 60%</span>
+      </div>
+      <svg id="chart" viewBox="0 0 600 170" role="img" aria-label="Estimated probability over the replay"></svg>
+      <p id="sourceNote" class="muted small" style="margin-top:6px"></p>
+      <p id="replayError" class="error small" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="metric">
+      <h3>Backup Trains</h3>
+      <div id="backups" class="muted small">No action needed right now.</div>
+    </div>
+      </div>
+  </details>
+
+  <p class="footer">Prototype notice: 5,975 stations calibrated on 1.64M winter 2025–26 rows + live Open-Meteo fog. Not for real travel guarantees.</p>
+</main>
+
+<script src="app.js" defer></script>
+<script>
+(() => {
+  // 1. Toggle compact AWS Server Settings drawer
+  const settingsBtn = document.getElementById("settingsToggle");
+  const serverDrawer = document.getElementById("serverDrawer");
+  // Server settings drawer intentionally kept hidden in user UI; configure API URL in app.js
+
+  // 2. Keep the pixel railway track visual synced with trip inputs & chaos toggle
+  const trackStage = document.getElementById("trackStage");
+  const trainOne = document.getElementById("trainOne");
+  const chaosBox = document.getElementById("chaos");
+  const seekBar = document.getElementById("seek");
+  const storyLine = document.getElementById("storyLine");
+  const bufferBadge = document.getElementById("bufferBadge");
+  const stOrigin = document.getElementById("stOrigin");
+  const stTransfer = document.getElementById("stTransfer");
+  const stDest = document.getElementById("stDest");
+
+  const shortName = (val, fallback) => {
+    const t = (val || "").trim();
+    if (!t) return fallback;
+    if (/new delhi/i.test(t)) return "NDLS";
+    if (/kanpur/i.test(t)) return "CNB";
+    if (/lucknow/i.test(t)) return "LKO";
+    return t.slice(0, 6).toUpperCase();
+  };
+
+  const updateTrack = () => {
+    if (stOrigin) stOrigin.textContent = shortName(document.getElementById("origin")?.value, "NDLS");
+    if (stTransfer) stTransfer.textContent = shortName(document.getElementById("transfer")?.value, "CNB");
+    if (stDest) stDest.textContent = shortName(document.getElementById("dest")?.value, "LKO");
+
+    const a1 = document.getElementById("arr1")?.value || "05:10";
+    const d2 = document.getElementById("dep2")?.value || "05:40";
+    const [ah, am] = a1.split(":").map(Number);
+    const [dh, dm] = d2.split(":").map(Number);
+    let diff = (dh * 60 + dm) - (ah * 60 + am);
+    if (diff < 0) diff += 1440;
+    if (bufferBadge && Number.isFinite(diff)) bufferBadge.textContent = `Transfer gap: ${diff} min`;
+
+    const max = Number(seekBar?.max) || 50;
+    const val = Number(seekBar?.value) || 0;
+    const pct = max > 0 ? val / max : 0;
+    if (trainOne) trainOne.style.left = `${14 + pct * 34}%`;
+
+    const isFoggy = Boolean(chaosBox?.checked) && val >= 20;
+    if (trackStage) trackStage.classList.toggle("foggy", isFoggy);
+    if (storyLine) {
+      storyLine.textContent = isFoggy
+        ? "GPS signal lost in fog! Normal apps stay frozen on old delay data — Fog Mode flags growing miss risk."
+        : "Your journey changes trains at the middle stop. Enter your trains below to check live fog risk.";
+    }
+  };
+
+  ["origin", "transfer", "dest", "arr1", "dep2"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", updateTrack);
+    document.getElementById(id)?.addEventListener("change", updateTrack);
+  });
+  chaosBox?.addEventListener("change", updateTrack);
+  seekBar?.addEventListener("input", updateTrack);
+  setInterval(updateTrack, 400);
+  updateTrack();
+
+  // 3. One-click scenario presets in live panel
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.preset;
+      const delay = document.getElementById("delay");
+      const vis = document.getElementById("visibility");
+      const pf = document.getElementById("currentPf");
+      const obs = document.getElementById("observedAt");
+
+      const toLocalInput = (date) => {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      };
+
+      if (kind === "clear") {
+        delay.value = "0"; vis.value = "2.0"; pf.value = "3"; obs.value = "";
+      } else if (kind === "fog") {
+        delay.value = "10"; vis.value = "0.3"; pf.value = "3";
+        obs.value = toLocalInput(new Date(Date.now() - 35 * 60000));
+      } else if (kind === "late") {
+        delay.value = "45"; vis.value = "0.4"; pf.value = "7"; obs.value = "";
+      }
+      document.getElementById("submitObservation")?.click();
+    });
+  });
+
+  // 4. Custom Minecraft popup menus for select & station boxes
+  const closeAll = (except) => {
+    document.querySelectorAll(".mc-menu.open").forEach((m) => { if (m !== except) m.classList.remove("open"); });
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".mc-select-wrap, .mc-input-wrap")) closeAll();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+
+  const sel = document.getElementById("mobility");
+  if (sel) {
+    const wrap = document.createElement("div");
+    wrap.className = "mc-select-wrap";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mc-select-btn";
+    const labelSpan = document.createElement("span");
+    const arrow = document.createElement("span");
+    arrow.className = "mc-arrow";
+    btn.append(labelSpan, arrow);
+
+    const menu = document.createElement("ul");
+    menu.className = "mc-menu";
+    menu.setAttribute("role", "listbox");
+
+    const syncLabel = () => {
+      const opt = sel.options[sel.selectedIndex];
+      labelSpan.textContent = opt ? opt.textContent : "";
+      menu.querySelectorAll(".mc-option").forEach((li) => {
+        li.setAttribute("aria-selected", String(li.dataset.value === sel.value));
+      });
+    };
+
+    [...sel.options].forEach((opt) => {
+      const li = document.createElement("li");
+      li.className = "mc-option";
+      li.dataset.value = opt.value;
+      li.setAttribute("role", "option");
+      li.textContent = opt.textContent;
+      li.addEventListener("click", () => {
+        sel.value = opt.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        syncLabel();
+        menu.classList.remove("open");
+      });
+      menu.appendChild(li);
+    });
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains("open");
+      closeAll(menu);
+      menu.classList.toggle("open", willOpen);
+    });
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.append(btn, menu, sel);
+    sel.classList.add("mc-native-hidden");
+    sel.tabIndex = -1;
+    syncLabel();
+  }
+
+  // 5. Pan-India station catalog (10,758 stations) + live Open-Meteo fog feed
+  const featuredStations = [
+    ["NDLS", "New Delhi", "New Delhi", 28.6423, 77.22],
+    ["CNB", "Kanpur Central", "Kanpur", 26.4542, 80.351],
+    ["LKO", "Lucknow", "Lucknow", 26.8307, 80.9253],
+    ["MMCT", "Mumbai Central", "Mumbai", 18.969, 72.8193],
+    ["HWH", "Howrah Junction", "Kolkata", 22.5839, 88.3426],
+    ["PNBE", "Patna Junction", "Patna", 25.6033, 85.1372],
+    ["AGC", "Agra Cantt", "Agra", 27.1578, 77.9908],
+    ["BSB", "Varanasi Junction", "Varanasi", 25.327, 82.9866],
+    ["JP", "Jaipur Junction", "Jaipur", 26.9196, 75.7878],
+    ["MAS", "MGR Chennai Central", "Chennai", 13.0827, 80.2755],
+    ["SBC", "KSR Bengaluru", "Bengaluru", 12.9781, 77.5697],
+    ["SC", "Secunderabad Junction", "Hyderabad", 17.4344, 78.5013],
+  ];
+  let allStations = featuredStations.slice();
+  const stationIndex = new Map();
+  const indexStations = (list) => {
+    stationIndex.clear();
+    for (const row of list) {
+      const code = String(row[0] || "").toUpperCase();
+      if (code) stationIndex.set(code, row);
+    }
+  };
+  indexStations(allStations);
+
+  fetch("stations_india.json")
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        allStations = data;
+        indexStations(allStations);
+        const calCount = data.filter(r => Number(r[5] || 0) > 0).length;
+        const st = document.getElementById("stationCatalogStatus");
+        if (st) st.textContent = `Search all ${data.length.toLocaleString()} Indian Railways stations by name, city, or code.`;
+        updateTransferCalNote();
+      }
+    })
+    .catch(() => { /* keep featured fallback */ });
+
+  const findStationRow = (text) => {
+    const raw = String(text || "").trim();
+    if (!raw) return null;
+    const upper = raw.toUpperCase();
+    if (stationIndex.has(upper)) return stationIndex.get(upper);
+    const low = raw.toLowerCase();
+    for (const row of allStations) {
+      if (String(row[1] || "").toLowerCase() === low) return row;
+    }
+    for (const row of allStations) {
+      if (String(row[2] || "").toLowerCase() === low) return row;
+    }
+    return null;
+  };
+
+  const searchStationsLocal = (filterText, limit = 12) => {
+    const q = String(filterText || "").trim().toLowerCase();
+    if (!q) return featuredStations.slice(0, limit);
+    const exact = [], prefix = [], contains = [];
+    for (const row of allStations) {
+      const code = String(row[0] || "").toLowerCase();
+      const name = String(row[1] || "").toLowerCase();
+      const city = String(row[2] || "").toLowerCase();
+      if (code === q) exact.push(row);
+      else if (code.startsWith(q) || name.startsWith(q) || city.startsWith(q)) prefix.push(row);
+      else if (name.includes(q) || city.includes(q)) contains.push(row);
+      if (exact.length >= 2 && prefix.length >= limit) break;
+    }
+    return exact.concat(prefix, contains).slice(0, limit);
+  };
+
+  ["origin", "transfer", "dest"].forEach((id) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    const wrap = document.createElement("div");
+    wrap.className = "mc-input-wrap";
+    const arrowBtn = document.createElement("button");
+    arrowBtn.type = "button";
+    arrowBtn.className = "mc-arrow-btn";
+    arrowBtn.setAttribute("aria-label", "Toggle station list");
+    const arrow = document.createElement("span");
+    arrow.className = "mc-arrow";
+    arrowBtn.appendChild(arrow);
+
+    const menu = document.createElement("ul");
+    menu.className = "mc-menu";
+    menu.setAttribute("role", "listbox");
+
+    const render = (filterText = "") => {
+      menu.innerHTML = "";
+      const matches = searchStationsLocal(filterText, 18);
+      const head = document.createElement("li");
+      head.className = "mc-menu-head";
+      head.textContent = filterText.trim()
+        ? `Showing top ${matches.length} matches from ${allStations.length.toLocaleString()} stations`
+        : `Popular stations · type to search all ${allStations.length.toLocaleString()}`;
+      menu.appendChild(head);
+      matches.forEach((row) => {
+        const [code, name, city] = row;
+        const val = code;
+        const nObs = Number(row[5] || 0);
+        const p50 = row[6];
+        const calTag = nObs > 0 ? ` · ${nObs.toLocaleString()} runs (p50 ${p50}m)` : "";
+        const hint = (city && city.toLowerCase() !== String(name).toLowerCase() ? `${name} (${city})` : name) + calTag;
+        const li = document.createElement("li");
+        li.className = "mc-option";
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(input.value.toUpperCase() === code));
+        const main = document.createElement("span");
+        main.textContent = val;
+        const small = document.createElement("small");
+        small.textContent = hint;
+        li.append(main, small);
+        li.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          input.value = val;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          menu.classList.remove("open");
+          if (id === "transfer") { updateTransferCalNote(code); updateLiveFog(code); }
+        });
+        menu.appendChild(li);
+      });
+    };
+
+    input.addEventListener("focus", () => { render(""); closeAll(menu); menu.classList.add("open"); });
+    input.addEventListener("input", () => { render(input.value); menu.classList.add("open"); });
+    arrowBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains("open");
+      render("");
+      closeAll(menu);
+      menu.classList.toggle("open", willOpen);
+    });
+
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(input, arrowBtn, menu);
+  });
+
+  // Live Fog fetcher: tries AWS /weather when connected, falls back to direct Open-Meteo
+  const WMO = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Freezing fog",51:"Light drizzle",53:"Moderate drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",80:"Rain showers",95:"Thunderstorm"};
+  const fogLevel = (visKm, code) => {
+    if (visKm == null) return "unknown";
+    if (visKm < 0.2) return "dense_fog";
+    if (visKm < 1.0 || code === 45 || code === 48) return "fog";
+    if (visKm < 4.0) return "haze";
+    return "clear";
+  };
+  const fogLabel = {clear:"Clear", haze:"Haze", fog:"Fog", dense_fog:"Dense Fog", unknown:"Live Fog"};
+
+  async function updateLiveFog(stationOverride) {
+    const badge = document.getElementById("fogBadge");
+    const txt = document.getElementById("liveFogText");
+    const meta = document.getElementById("liveFogMeta");
+    const visInput = document.getElementById("visibility");
+    if (!badge || !txt || !meta) return;
+
+    const query = stationOverride || document.getElementById("transfer")?.value || "CNB";
+    const row = findStationRow(query);
+    txt.textContent = `Checking live weather at ${query}…`;
+    badge.className = "fog-badge unknown";
+    badge.textContent = "Loading";
+
+    try {
+      let data = null;
+      const apiInput = document.getElementById("apiUrl")?.value?.trim()?.replace(/\/+$/, "");
+      if (apiInput && document.getElementById("apiDot")?.classList?.contains("online")) {
+        const r = await fetch(`${apiInput}/weather?station=${encodeURIComponent(row ? row[0] : query)}`);
+        if (r.ok) data = await r.json();
+      }
+      if (!data) {
+        if (!row || row[3] == null || row[4] == null) {
+          throw new Error(`No coordinates found for "${query}". Pick a station from the list.`);
+        }
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${row[3]}&longitude=${row[4]}&current=visibility,weather_code,temperature_2m,relative_humidity_2m&timezone=Asia/Kolkata`;
+        const r = await fetch(url);
+        if (!r.ok) throw new Error(`Weather feed returned HTTP ${r.status}`);
+        const payload = await r.json();
+        const cur = payload.current || {};
+        const visKm = cur.visibility != null ? Math.round((cur.visibility / 1000) * 100) / 100 : null;
+        const wcode = cur.weather_code != null ? Number(cur.weather_code) : null;
+        data = {
+          station: row[0], name: row[1], vis_km: visKm,
+          weather_code: wcode,
+          condition: WMO[wcode] || "Current weather",
+          fog_level: fogLevel(visKm, wcode),
+          temp_c: cur.temperature_2m,
+          humidity_pct: cur.relative_humidity_2m,
+          observed_at: cur.time,
+          source: "open-meteo",
+        };
+      }
+      const lvl = data.fog_level || "unknown";
+      badge.className = `fog-badge ${lvl}`;
+      badge.textContent = fogLabel[lvl] || "Live Fog";
+      const visText = data.vis_km != null ? `${Number(data.vis_km).toFixed(1)} km visibility` : "visibility unavailable";
+      const tempText = data.temp_c != null ? ` · ${data.temp_c}°C` : "";
+      const humText = data.humidity_pct != null ? ` · ${data.humidity_pct}% RH` : "";
+      txt.textContent = `${data.station || query} (${data.name || ""}): ${visText} · ${data.condition || ""}${tempText}${humText}`;
+      meta.textContent = `Live via Open-Meteo${data.observed_at ? " · " + data.observed_at : ""} · auto-filled Visibility (km)`;
+      if (visInput && data.vis_km != null) {
+        visInput.value = Number(data.vis_km).toFixed(1);
+      }
+    } catch (err) {
+      badge.className = "fog-badge unknown";
+      badge.textContent = "Offline";
+      txt.textContent = err.message || "Could not load live fog data.";
+      meta.textContent = "You can still type Visibility (km) manually in More options.";
+    }
+  }
+
+
+  function updateTransferCalNote(stationOverride) {
+    const el = document.getElementById("transferCalNote");
+    if (!el) return;
+    const q = stationOverride || document.getElementById("transfer")?.value || "CNB";
+    const row = findStationRow(q);
+    if (!row) {
+      el.style.color = "var(--muted)";
+      el.textContent = `Pick a station from the list to see its Dec 2026 delay calibration.`;
+      return;
+    }
+    const nObs = Number(row[5] || 0);
+    if (nObs > 0) {
+      el.style.color = "#9ad7a1";
+      el.textContent = `Typical winter delay at ${row[0]}: ~${Math.round(Number(row[6] || 0))} min (sometimes up to ${Math.round(Number(row[7] || 0))} min in heavy fog).`;
+    } else {
+      el.style.color = "#ffd98a";
+      el.textContent = `Live weather active for ${row[0]}. Limited winter history — using conservative default estimates.`;
+    }
+  }
+
+  const fetchFogBtn = document.getElementById("fetchLiveFog");
+  if (fetchFogBtn) fetchFogBtn.addEventListener("click", () => updateLiveFog());
+
+  // 6. Interactive Minecraft Witch eye-tracking
+  const witchSvg = document.getElementById("mcWitch");
+  const pupilL = document.getElementById("witchPupilL");
+  const pupilR = document.getElementById("witchPupilR");
+  if (witchSvg && pupilL && pupilR) {
+    const movePupil = (pupil, eyeCx, eyeCy, mx, my, rect) => {
+      const px = rect.left + (eyeCx / 16) * rect.width;
+      const py = rect.top + (eyeCy / 19) * rect.height;
+      const angle = Math.atan2(my - py, mx - px);
+      const maxX = 0.72, maxY = 0.42;
+      const dx = Math.cos(angle) * maxX;
+      const dy = Math.sin(angle) * maxY;
+      pupil.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+    };
+    window.addEventListener("pointermove", (e) => {
+      const rect = witchSvg.getBoundingClientRect();
+      movePupil(pupilL, 5.5, 11.0, e.clientX, e.clientY, rect);
+      movePupil(pupilR, 10.5, 11.0, e.clientX, e.clientY, rect);
+    }, { passive: true });
+    // Fun click wink
+    witchSvg.addEventListener("click", () => {
+      const orig = pupilL.getAttribute("height");
+      pupilL.setAttribute("height", "0.35");
+      pupilR.setAttribute("height", "0.35");
+      setTimeout(() => {
+        pupilL.setAttribute("height", orig || "1.6");
+        pupilR.setAttribute("height", orig || "1.6");
+      }, 180);
+    });
+  }
+
+  // 7. Calm interactive background mobs (flee when hovered near)
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pointer = { x: -9999, y: -9999 };
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => { pointer.x = -9999; pointer.y = -9999; });
+
+    const mobs = [
+      { el: document.getElementById("mobVillager"),  x: window.innerWidth * 0.08, vx: 0.35, baseSpeed: 0.35, fleeSpeed: 4.2, flee: 0 },
+      { el: document.getElementById("mobFarmer"),    x: window.innerWidth * 0.22, vx: -0.28, baseSpeed: 0.28, fleeSpeed: 4.0, flee: 0 },
+      { el: document.getElementById("mobLibrarian"), x: window.innerWidth * 0.72, vx: 0.24, baseSpeed: 0.24, fleeSpeed: 3.8, flee: 0 },
+      { el: document.getElementById("mobCreeper"),   x: window.innerWidth * 0.89, vx: -0.25, baseSpeed: 0.25, fleeSpeed: 3.4, flee: 0 },
+    ].filter(m => m.el);
+
+    const wisps = [
+      { el: document.getElementById("wispA"), x: window.innerWidth * 0.08, y: window.innerHeight * 0.32, vx: 0.15, vy: 0.1, phase: 0.0 },
+      { el: document.getElementById("wispB"), x: window.innerWidth * 0.91, y: window.innerHeight * 0.44, vx: -0.14, vy: 0.12, phase: 2.1 },
+    ].filter(w => w.el);
+
+    let tick = 0;
+    const step = () => {
+      tick += 0.03;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const groundY = vh - 72;
+
+      for (const m of mobs) {
+        const dx = (m.x + 16) - pointer.x;
+        const dy = groundY - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130) {
+          m.vx = (dx >= 0 ? 1 : -1) * m.fleeSpeed;
+          m.flee = 18;
+        } else if (m.flee > 0) {
+          m.flee--;
+          if (m.flee === 0) m.vx = (m.vx >= 0 ? 1 : -1) * m.baseSpeed;
+        } else if (Math.random() < 0.004) {
+          m.vx = -m.vx;
+        }
+        m.x += m.vx;
+        if (m.x < 12) { m.x = 12; m.vx = Math.abs(m.vx); }
+        if (m.x > vw - 46) { m.x = vw - 46; m.vx = -Math.abs(m.vx); }
+
+        const bob = Math.abs(Math.sin(tick * (m.flee > 0 ? 6 : 2))) * (m.flee > 0 ? -7 : -3);
+        m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${bob.toFixed(1)}px, 0)`;
+        m.el.classList.toggle("flip", m.vx < 0);
+        m.el.classList.toggle("fleeing", m.flee > 0);
+      }
+
+      for (const w of wisps) {
+        const dx = w.x - pointer.x;
+        const dy = w.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 1) {
+          w.x += (dx / dist) * 2.4;
+          w.y += (dy / dist) * 2.4;
+        } else {
+          w.x += w.vx;
+          w.y += Math.sin(tick + w.phase) * 0.25;
+        }
+        if (w.x < 10) w.x = 10;
+        if (w.x > vw - 18) w.x = vw - 18;
+        if (w.y < 60) w.y = 60;
+        if (w.y > vh - 120) w.y = vh - 120;
+        w.el.style.transform = `translate3d(${w.x.toFixed(1)}px, ${w.y.toFixed(1)}px, 0)`;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // 8. Living interactive pixel-art night-fog background canvas
+  const bgCanvas = document.getElementById("mcWorldBg");
+  if (bgCanvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ctx = bgCanvas.getContext("2d");
+    let W = 0, H = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      bgCanvas.width = Math.floor(W * dpr);
+      bgCanvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const mx = { x: W * 0.5, y: H * 0.5, tx: 0, ty: 0, active: false };
+    window.addEventListener("pointermove", (e) => {
+      mx.x = e.clientX; mx.y = e.clientY;
+      mx.tx = (e.clientX / Math.max(1, W) - 0.5) * 2;
+      mx.ty = (e.clientY / Math.max(1, H) - 0.5) * 2;
+      mx.active = true;
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => { mx.active = false; });
+
+    // Pixel stars
+    const stars = Array.from({ length: 46 }, () => ({
+      x: Math.random(), y: Math.random() * 0.52,
+      s: Math.random() > 0.78 ? 3 : 2,
+      p: Math.random() * Math.PI * 2,
+      spd: 0.015 + Math.random() * 0.025,
+    }));
+
+    // Soft drifting pixel clouds
+    const clouds = Array.from({ length: 5 }, (_, i) => ({
+      x: (i / 5) * 1.3 - 0.15,
+      y: 0.08 + (i % 3) * 0.09,
+      w: 96 + (i % 3) * 44,
+      h: 14 + (i % 2) * 6,
+      spd: 0.00018 + (i % 3) * 0.00009,
+    }));
+
+    // Interactive drifting winter fog/snow motes
+    const motes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: -0.25 - Math.random() * 0.35,
+      vy: 0.25 + Math.random() * 0.45,
+      s: Math.random() > 0.7 ? 3 : 2,
+      a: 0.25 + Math.random() * 0.45,
+    }));
+
+    // Click sparkles on open background
+    const bursts = [];
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, select, summary, a, .panel, .track-card")) return;
+      const colors = ["#57d6a6", "#46d160", "#7de8e0", "#ffea85"];
+      for (let i = 0; i < 12; i++) {
+        const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+        const spd = 1.2 + Math.random() * 2.4;
+        bursts.push({
+          x: e.clientX, y: e.clientY,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8,
+          life: 28 + Math.random() * 14, maxLife: 42,
+          c: colors[i % colors.length], s: Math.random() > 0.5 ? 4 : 3,
+        });
+      }
+    });
+
+    let px = 0, py = 0, t = 0;
+    const draw = () => {
+      t += 1;
+      px += (mx.tx - px) * 0.04;
+      py += (mx.ty - py) * 0.04;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Twinkling parallax stars
+      for (const st of stars) {
+        const a = 0.28 + 0.55 * (0.5 + 0.5 * Math.sin(t * st.spd + st.p));
+        const sx = st.x * W - px * 10;
+        const sy = st.y * H - py * 6;
+        ctx.fillStyle = `rgba(220,240,255,${a.toFixed(2)})`;
+        ctx.fillRect(Math.round(sx), Math.round(sy), st.s, st.s);
+      }
+
+      // 2. Square Minecraft moon with subtle glow + parallax
+      const moonX = Math.round(W * 0.82 - px * 14);
+      const moonY = Math.round(H * 0.14 - py * 8);
+      ctx.fillStyle = "rgba(180,220,255,0.08)";
+      ctx.fillRect(moonX - 10, moonY - 10, 56, 56);
+      ctx.fillStyle = "#e6f2ff";
+      ctx.fillRect(moonX, moonY, 36, 36);
+      ctx.fillStyle = "#c2d6e8";
+      ctx.fillRect(moonX + 6, moonY + 8, 8, 8);
+      ctx.fillRect(moonX + 20, moonY + 20, 8, 6);
+
+      // 3. Drifting pixel clouds
+      for (const cl of clouds) {
+        cl.x += cl.spd;
+        if (cl.x > 1.15) cl.x = -0.25;
+        const cx = Math.round(cl.x * W - px * 18);
+        const cy = Math.round(cl.y * H - py * 10);
+        ctx.fillStyle = "rgba(160,190,215,0.10)";
+        ctx.fillRect(cx, cy, cl.w, cl.h);
+        ctx.fillRect(cx + 14, cy - 8, cl.w - 28, 8);
+      }
+
+      // 4. Gently shifting parallax fog bands near horizon
+      const fogShift = Math.sin(t * 0.008) * 18;
+      ctx.fillStyle = "rgba(145,175,195,0.08)";
+      ctx.fillRect(0, Math.round(H - 190 - py * 6), W, 42);
+      ctx.fillStyle = "rgba(165,195,210,0.06)";
+      ctx.fillRect(Math.round(fogShift), Math.round(H - 150 - py * 4), W, 30);
+
+      // 5. Cursor-reactive falling fog/snow motes
+      for (const m of motes) {
+        if (mx.active) {
+          const dx = m.x - mx.x;
+          const dy = m.y - mx.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120 && dist > 1) {
+            const push = (1 - dist / 120) * 1.4;
+            m.x += (dx / dist) * push;
+            m.y += (dy / dist) * push;
+          }
+        }
+        m.x += m.vx - px * 0.35;
+        m.y += m.vy;
+        if (m.y > H + 6) { m.y = -6; m.x = Math.random() * W; }
+        if (m.x < -6) m.x = W + 6;
+        if (m.x > W + 6) m.x = -6;
+        ctx.fillStyle = `rgba(218,236,248,${m.a.toFixed(2)})`;
+        ctx.fillRect(Math.round(m.x), Math.round(m.y), m.s, m.s);
+      }
+
+      // 6. Click sparkle bursts
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx; b.y += b.vy; b.vy += 0.06; b.life -= 1;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        ctx.globalAlpha = b.life / b.maxLife;
+        ctx.fillStyle = b.c;
+        ctx.fillRect(Math.round(b.x), Math.round(b.y), b.s, b.s);
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+})();
+</script>
+</body>
+</html>
