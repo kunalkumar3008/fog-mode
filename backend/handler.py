@@ -353,17 +353,14 @@ def evaluate(trip_id):
     prev_state = trip.get("last_state", "SAFE")
     had_pending_alert = bool(trip.get("pending_alert", False))
     new_state, should_alert = next_state(prev_state, result["p_miss"])
-    backup_scope_ok = supports_sample_corridor(trip)
-    backup_corridor = CORR if backup_scope_ok else None
-    backup_pair_key = "CNB-LKO" if backup_scope_ok else None
-    if not backup_scope_ok:
-        backup_corridor, backup_pair_key = _pan_india_corridor_for_trip(trip)
+    backup_corridor, backup_pair_key = _pan_india_corridor_for_trip(trip)
+    backup_scope_ok = backup_corridor is not None
     backups = (
         rank_backups(
             backup_corridor, trip["arr1"], ping["delay"], stale,
             ping.get("vis"), health, platform, eval_now, mobility,
             rng=rng,
-            prior_station=tx_code if not backup_scope_ok else "CNB",
+            prior_station="CNB" if supports_cnb_departure_prior(trip) else tx_code,
             use_trip_window=True,
         )
         if new_state != "SAFE" and backup_corridor is not None else []
